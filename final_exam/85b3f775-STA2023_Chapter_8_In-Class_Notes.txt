@@ -1,0 +1,275 @@
+               STA2023 – Statistical Methods I
+              Instructor: Amir Alipour Yengejeh
+Chapter 8. Confidence Intervals
+Table of Contents
+  8.1 Estimating a Population Proportion .................................................................2
+     Types of Estimators ............................................................................................2
+     Constructing and Interpreting a Confidence Interval for the Population
+     Proportion...........................................................................................................3
+     General Formula for a Confidence Interval for the Proportion: ........................4
+     Sample Size Calculations:..................................................................................7
+  8.2 Estimating a Population Mean .........................................................................8
+     T distribusion .....................................................................................................9
+     Constructing and Interpreting a Confidence Interval for the Population Mean
+     ..........................................................................................................................12
+
+
+     Sample Size Calculations:................................................................................13
+
+
+
+Learning Objectives: By the end of the chapter, students should be able to:
+   • Explain what a confidence interval does.
+   • Construct and interpret confidence intervals for a proportion.
+   • Construct and interpret confidence intervals for a mean.
+   • Perform sample size calculations to determine the minimum sample size
+      needed to a specified margin of error.
+
+
+
+
+                                                              1
+8.1 Estimating a Population Proportion
+Types of Estimators
+   • Often times, the population parameter, such as p or µ, are unknown in the
+     population.
+   • To estimate these values, we can draw a random sample, then use
+     information from that sample (a sample statistic) to estimate something from
+     the population (a population parameter)
+   • Generally, we have two types of estimators:
+        o A point estimate is
+
+
+
+
+         o An interval estimate is
+
+
+
+   • Interval estimators are typically preferred over point estimates since we
+     don’t expect to get the same statistic from sample to sample. The interval
+     estimate allows us to quantify the uncertainty we get from random sampling.
+   • For this section, we will focus on the population proportion. If we want to
+     estimate p, the population proportion, then we need a point estimate using a
+     statistic.
+   • Definition: The point estimate for the population proportion is
+
+
+
+
+Example 1: The Gallup Organization conducted a poll in which a simple random
+sample of 1015 Americans 18 and older were asked, “Do you consider the amount
+of federal income tax you have to pay is too high?” Of the 1015 adult Americans
+surveyed, 458 said yes. Obtain a point estimate for the proportion of Americans 18
+and older who believe the amount of federal income tax they pay is too high.
+
+
+
+
+                                        2
+Constructing and Interpreting a Confidence Interval for the Population
+Proportion
+   • We want to quantify the fact that sampling with not be the same every time,
+     so we want to report a range (or interval) of values that has a high likelihood
+     of including the population proportion.
+
+
+   Definition: A confidence interval for an unknown parameter consists
+
+
+
+
+   Definition: The level of confidence represents
+
+
+
+
+                                         3
+General Formula for a Confidence Interval for the Proportion:
+For any (1-α)*100% confidence interval:
+      (point estimate) ± (Margin of error)
+
+      Margin of error = Critical value * Standard Error
+
+For the proportion:
+   • Critical Value
+
+
+
+
+Suppose that a simple random size of size n is taken from a population or the data
+is the result of a randomized experiment. A (1-α)*100% confidence interval for p is
+given by the following quantities:
+
+
+
+
+                                         4
+General Approach to Construction Confident Intervals for a proportion:
+  • Step 1: Compute the sample proportion.
+  • Step 2: Verify the data was obtained through a random sample. Verify that
+     𝑛𝑝̂ (1 − 𝑝̂ ) ≥ 10 (normality condition) and n ≤ 0.05N (sample size is nor
+     more than 5% of the population size – independence condition)
+  • Step 3: Determine the critical value 𝑧𝛼/2 .
+
+
+
+
+   • Step 4: Use the following formula:
+
+
+
+   • Step 5: Interpret the result in context of the question.
+
+
+
+
+                                          5
+Example 2: In the Parent–Teen Cell Phone Survey conducted by Princeton Survey
+Research Associates International, 800 randomly sampled 16- to 17-year-olds
+living in the United States were asked whether they have ever used their cell phone
+to text while driving. Of the 800 teenagers surveyed, 272 indicated that they text
+while driving. Obtain a 95% confidence interval for the proportion of 16- to 17-
+year-olds who text while driving.
+
+
+
+
+                                         6
+Example 3: Repeat the same problem above, but with a 99% confidence interval.
+
+
+
+
+                                      7
+Sample Size Calculations:
+
+
+
+
+Example 4: An economist wants to know if the proportion of the U.S. population
+who commutes to work via carpooling is decreasing. What size sample should be
+obtained if the economist wants an estimate within 2 percentage points of the true
+proportion with 90% confidence if
+  (a)   the economist uses the 2009 estimate of 10% obtained from the American
+Community Survey?
+  (b)   the economist does not use any prior estimates?
+
+
+
+
+                                         8
+8.2 Estimating a Population Mean
+  • What happens if we want to construct a confidence interval for a population
+    mean?
+  • Confidence intervals, no matter what the parameter is, work the same way:
+      o Point estimate ± margin of error
+  • What is the point estimate of the population mean?
+
+
+
+
+  • What is the confidence interval for the population mean?
+
+
+
+
+                                      9
+T-Distribution
+Definition: Suppose a simple random sample of size n is taken from a population
+that follows a normal distribution.
+
+
+
+
+Properties:
+   1. The t-distribution is different for different degrees of freedom.
+   2. The t-distribution is centered at 0- and is symmetric about 0.
+   3. Area under the curve is 1. Area to the left of 0 and the right of 0 and equal
+      (1/2)
+   4. As t increases or decreases without bound, the graph approaches (but never
+      equals) 0.
+   5. The area in the tails of the t-distribution is a little greater than the area of a
+      standard normal distribution. This is because we are using s as an estimate of
+      σ, thereby introducing further variability into the t-statistic.
+   6. As the sample size n increases, the density curve of t gets closer to the
+      standard normal density curve.
+
+
+
+
+                                          10
+How do we find that critical t-value?
+  • We use tα notation to indicate the t-value whose area under the t-distribution
+     to the right of this point is α. Shown visually:
+
+
+
+
+   • We can follow the method on the below table:
+           Table:
+           Step 1: Draw the t-distribution with the
+           unknown t-value labeled. Shade the
+           area under the curve to the right of the
+           t-value.
+           Step 2: Find the row in Table VII (at
+           the following pages of this packet or
+           Webcourse Module 8) corresponding to
+           the n-1 degrees of freedom and the
+           column corresponding to the area in the
+           right tail of α.
+
+Example 5: Find the t-value such that the area under the t-distribution to the right
+of the t-value is 0.10, assuming 15 degrees of freedom (df).
+
+
+
+
+                                         11
+12
+Example 6: The website fueleconomy.gov allows drivers to report the miles per
+gallon of their vehicle. The data in Table 3 show the reported miles per gallon of
+2019 Honda Accord Hybrid automobiles for 16 different owners. Treat the sample
+as a simple random sample of all 2019 Honda Accord Hybrid automobiles.
+Construct a 95% confidence interval for the mean miles per gallon of a 2019
+Honda Accord Hybrid. Interpret the interval.
+
+
+
+
+                               (Note: 𝑥̅ = 41.55, 𝑠 = 2.51)
+
+
+
+
+                                        13
+Example 7: In a class of 35 students, an instructor wants to know if their class
+meets the requirements that the average score should be 80 points. After giving the
+test, the sample mean score was 77.8 points with a standard deviation of 7.3 points.
+Construct a 90% confidence interval for the average score. Is 80 a reasonable
+average score to assume?
+
+
+
+
+                                        14
+   • Note: what happens if the sample size is small and clearly skewed?
+       o We would want to use a nonparametric method, which is covered in
+           Statistical Methods II.
+Calculating Sample Size
+   • What happens if we want a specific margin of error and need to figure out
+     the sample size associated with that?
+
+
+
+
+Example 8: We again consider the problem of estimating the miles per gallon of a
+2019 Honda Accord Hybrid. How large a sample is required to estimate the mean
+miles per gallon within 0.5 mile per gallon with 95% confidence? Recall that s =
+3.51.
+
+
+
+
+                                       15
+

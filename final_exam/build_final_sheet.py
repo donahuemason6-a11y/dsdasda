@@ -1,0 +1,294 @@
+import sys, os, math, re
+from math import erf, sqrt
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+BASE = os.path.dirname(os.path.abspath(__file__)) + "/"
+FS1 = float(sys.argv[1]) if len(sys.argv) > 1 else 6.4
+FS2 = float(sys.argv[2]) if len(sys.argv) > 2 else 6.4
+KATEX = sys.argv[3] if len(sys.argv) > 3 else "file://" + BASE + "katex/node_modules/katex/dist"
+OUT = sys.argv[4] if len(sys.argv) > 4 else "/home/user/dsdasda/STA2023_FINAL_CHEAT_SHEET.html"
+Phi = lambda z: 0.5 * (1 + erf(z / sqrt(2)))
+L = lambda z: round(Phi(z), 4)
+# graph helper (normal curve with shading) from the Exam 2 work
+ns = {'__file__': BASE + 'make_graphs.py'}
+exec(open(BASE + 'make_graphs.py').read().split('\ndef inject(')[0], ns)
+normal_graph = ns['normal_graph']
+
+def esc(t): return t.replace("<", "&lt;").replace(">", "&gt;")
+def M(tex): return "\\(" + esc(tex) + "\\)"
+def D(tex): return "<div class='dm'>\\(" + esc(tex.replace("\\frac", "\\dfrac")) + "\\)</div>"
+def part(label, question, body): return f'<div class="part"><span class="lab">{label}</span> <span class="q">{question}</span><br>{body}</div>'
+def ans(t): return f'<span class="ans">{t}</span>'
+def wd(t): return f'<div class="w">{t}</div>'
+def say(t): return f'<div class="say"><b>Write:</b> {t}</div>'
+def last(tex, a): return f"<div class='dm'>{M(tex.replace(chr(92)+'frac', chr(92)+'dfrac'))} {ans(a)}</div>"
+def recipe(items): return '<div class="rec"><b>RECIPE</b><ol>' + "".join(f"<li>{i}</li>" for i in items) + '</ol></div>'
+def quote(t): return f'<div class="qb"><span class="q">{t}</span></div>'
+def watch(t): return f'<div class="watch"><b>Watch out:</b> {t}</div>'
+def f2(v): return f"{v:.2f}"
+def f4(v): return f"{v:.4f}"
+def rr_fig(kind, c, label):
+    """small rejection-region picture: kind = left | right | two ; c = critical value"""
+    if kind == "left": g = normal_graph(0, 1, lo=None, hi=-abs(c), w=200, h=96, xlabel="", zrow=False, cut_labels={-abs(c): f"−{abs(c):g}"}, area_text="reject")
+    elif kind == "right": g = normal_graph(0, 1, lo=abs(c), hi=None, w=200, h=96, xlabel="", zrow=False, cut_labels={abs(c): f"{abs(c):g}"}, area_text="reject")
+    else:
+        g = normal_graph(0, 1, lo=-abs(c), hi=abs(c), w=200, h=96, xlabel="", zrow=False, cut_labels={-abs(c): f"−{abs(c):g}", abs(c): f"{abs(c):g}"})
+        full = normal_graph(0, 1, w=200, h=96, xlabel="", zrow=False)
+        pf = re.search(r'<polygon[^>]*/>', full).group(0); pm = re.search(r'<polygon[^>]*/>', g).group(0)
+        g = g.replace(pm, pf + pm.replace('fill="var(--accent)" fill-opacity="0.4"', 'fill="#fff" fill-opacity="1"'))
+        g = g.replace('</svg>', '<text x="30" y="44" font-size="9" font-weight="700" text-anchor="middle">reject</text><text x="170" y="44" font-size="9" font-weight="700" text-anchor="middle">reject</text></svg>')
+    return f'<div class="rr"><div class="rrt">{label}</div>{g}</div>'
+
+CSS = """
+@page { size: letter; margin: 0.17in; }
+* { box-sizing: border-box; }
+:root { --accent:#cc0000; --muted:#666; --ex:#0033cc; }
+body { margin:0; font-family: Helvetica, Arial, "Liberation Sans", sans-serif; font-size: __FS1__pt; line-height: 1.05; color:#000; background:#fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.side { column-count: 3; column-gap: 6pt; column-rule: 0.5pt solid #999; column-fill: auto; }
+.s2 { font-size: __FS2__pt; }
+.pb { break-after: page; page-break-after: always; }
+h1 { column-span: all; font-size: 1.45em; margin: 0 0 2pt 0; padding-bottom: 1.5pt; border-bottom: 1.2pt solid #000; }
+h1 .legend { font-size: 0.6em; font-weight: normal; float: right; margin-top: 2.5pt; }
+h2 { font-size: 1.18em; margin: 3.5pt 0 1.5pt 0; padding: 1pt 3pt; background:#000; color:#fff; break-after: avoid; }
+ol { margin: 0 0 1pt 0; padding-left: 10pt; } ol li { margin: 0 0 0.4pt 0; }
+ul { margin: 0 0 2pt 0; padding-left: 9pt; } li { margin: 0 0 0.6pt 0; }
+p { margin: 0 0 2pt 0; }
+.q { color:#007a1f; font-weight: bold; } .f { color:#cc0000; font-weight: bold; } .d { color:#0033cc; }
+.box { border: 0.9pt solid #cc0000; color:#cc0000; padding: 1.5pt 3pt; margin: 1.5pt 0 2.5pt 0; font-weight: bold; break-inside: avoid; }
+.rec { border: 0.9pt solid #cc0000; padding: 0.8pt 2.5pt; margin: 1.2pt 0 2pt 0; break-inside: avoid; } .rec > b { color:#cc0000; } .rec li b { color:#cc0000; }
+.qb { border-left: 2.2pt solid #007a1f; padding: 0.5pt 0 0.5pt 3.5pt; margin: 1.5pt 0 1.5pt 0; }
+.part { margin: 0 0 2.2pt 0; break-inside: avoid; } .part .lab { font-weight: bold; }
+.w { color:#0033cc; } .w b { color:#0033cc; }
+.say { color:#007a1f; margin: 0.5pt 0 0 0; } .say b { color:#007a1f; }
+.ans { color:#cc0000; font-weight: bold; border: 0.8pt solid #cc0000; padding: 0 2pt; display:inline-block; margin-left: 3pt; }
+.watch { color:#cc0000; }
+.dm { margin: 0 0 0 5pt; }
+.katex { font-size: 0.93em; white-space: nowrap; }
+table { border-collapse: collapse; width:100%; margin: 1.5pt 0 2pt 0; font-size: 0.95em; break-inside: avoid; }
+td, th { border: 0.35pt solid #666; padding: 0.4pt 2pt; vertical-align: top; text-align: left; }
+th { background:#e8e8e8; }
+table.num td, table.num th { text-align: center; padding: 0.3pt 1.5pt; } table.num td.l, table.num th.l { text-align: left; }
+.small { font-size: 0.93em; }
+.rrs { display:flex; gap: 4pt; margin: 1pt 0 2pt 0; break-inside: avoid; } .rr { flex:1; } .rr svg { width:100%; height:auto; display:block; } .rrt { font-weight: bold; color:#0033cc; text-align:center; font-size: 0.95em; }
+"""
+LEG = '<span class="legend"><span class="q">■ GREEN = the question / what to write</span> &nbsp; <span class="d">■ BLUE = the words → what to do</span> &nbsp; ■ BLACK = the math &nbsp; <span class="f">■ RED = recipe / answer</span></span>'
+
+# ============================================================ numbers (all computed here)
+# Q1
+mu1, sd1, n1 = 90, 35, 10
+z1a = round((100 - mu1) / sd1, 2); p1a = round(1 - L(z1a), 4)
+se1 = sd1 / sqrt(n1); se1r = round(se1, 2)
+z1c = round((100 - mu1) / se1r, 2); p1c = round(1 - L(z1c), 4)
+z1d = round((80 - mu1) / se1r, 2); p1d = L(z1d)
+z1e = round((95 - mu1) / se1r, 2); p1e = round(L(z1e) - L(-z1e), 4)
+x1g = round(mu1 + 1.645 * se1r, 1)
+se1_49 = sd1 / 7
+# Q2
+p2, n2 = 0.25, 200
+se2 = sqrt(p2 * (1 - p2) / n2); se2r = round(se2, 4)
+z2a = round((0.20 - p2) / se2r, 2); p2a = L(z2a)
+ph2b = 62 / 200; z2b = round((ph2b - p2) / se2r, 2); p2b = round(1 - L(z2b), 4)
+z2c = round((0.30 - p2) / se2r, 2); p2c = round(1 - L(z2c), 4)
+z2d = round((0.28 - p2) / se2r, 2); p2d = round(L(z2d) - L(-z2d), 4)
+# Q3
+x3, n3 = 512, 1850; ph3 = x3 / n3; ph3r = round(ph3, 4)
+se3 = sqrt(ph3r * (1 - ph3r) / n3); se3r = round(se3, 4)
+E3 = round(1.96 * se3r, 4); lo3, hi3 = round(ph3r - E3, 4), round(ph3r + E3, 4)
+nq3 = ph3r * (1 - ph3r) * (1.96 / 0.03) ** 2; n3need = math.ceil(nq3)
+E3_90 = round(1.645 * se3r, 4); E3_99 = round(2.575 * se3r, 4)
+n3none = 0.25 * (1.96 / 0.03) ** 2; n3none_c = math.ceil(n3none)
+# Q4
+n4, xb4, s4, t4 = 48, 2.85, 1.40, 2.01
+sem4 = s4 / sqrt(n4); sem4r = round(sem4, 4)
+E4 = round(t4 * sem4r, 4); lo4, hi4 = round(xb4 - E4, 2), round(xb4 + E4, 2)
+E4_90 = round(1.68 * sem4r, 2); E4_99 = round(2.68 * sem4r, 2)
+n4need = math.ceil((1.96 * s4 / 0.25) ** 2)
+# Q5
+p05, n5, x5 = 0.42, 300, 108; ph5 = x5 / n5
+se5 = sqrt(p05 * (1 - p05) / n5); se5r = round(se5, 4)
+z5 = round((ph5 - p05) / se5r, 2); pv5 = L(z5)
+# Q6
+mu6, n6, xb6, s6 = 2.0, 64, 1.85, 0.55
+sem6 = s6 / sqrt(n6); t6 = round((xb6 - mu6) / sem6, 2)
+# Q7
+x7a, n7a, x7b, n7b = 495, 700, 420, 600   # 2025 (group 1), 2021 (group 2)
+ph7a = round(x7a / n7a, 4); ph7b = round(x7b / n7b, 4); d7 = round(ph7a - ph7b, 4)
+se7 = sqrt(ph7a * (1 - ph7a) / n7a + ph7b * (1 - ph7b) / n7b); se7r = round(se7, 4)
+E7 = round(1.645 * se7r, 4); lo7, hi7 = round(d7 - E7, 4), round(d7 + E7, 4)
+pp7 = round((x7a + x7b) / (n7a + n7b), 4); sep7 = sqrt(pp7 * (1 - pp7) * (1 / n7a + 1 / n7b)); sep7r = round(sep7, 4)
+z7 = round(d7 / sep7r, 2)
+# Q8
+nA, xA, sA, nB, xB, sB = 16, 28.4, 5.6, 14, 33.1, 6.2
+v8 = sA ** 2 / nA + sB ** 2 / nB; se8 = sqrt(v8); se8r = round(se8, 4)
+t8 = round((xA - xB) / se8r, 2)
+E8 = round(2.06 * se8r, 2); lo8, hi8 = round((xA - xB) - E8, 2), round((xA - xB) + E8, 2)
+# Q9
+n9a, x9a, s9a, n9b, x9b, s9b = 35, 18.6, 7.4, 30, 13.2, 6.8
+d9 = round(x9a - x9b, 2); v9 = s9a ** 2 / n9a + s9b ** 2 / n9b; se9 = sqrt(v9); se9r = round(se9, 4)
+E9 = round(2.00 * se9r, 2); lo9, hi9 = round(d9 - E9, 2), round(d9 + E9, 2)
+t9 = round(d9 / se9r, 2)
+# matched pairs
+dif = [10, 5, 5, 15, 25]; dbar = sum(dif) / 5; sdd = sqrt(sum((d - dbar) ** 2 for d in dif) / 4); sdd_r = round(sdd, 4)
+semd = sdd_r / sqrt(5); semd_r = round(semd, 4); tmp = round(dbar / semd_r, 2)
+Emp = round(2.776 * semd_r, 2)
+
+# ============================================================ SIDE A
+A = []
+A.append('<div class="box">HOW TO USE: the real exam copies the practice final. Find the question type → read its RECIPE → copy the lettered part whose words match → swap your numbers. Every z-probability, zα/2, zα, tα/2, tα and df you need is PRINTED on the exam as a hint: read the hint, don\'t hunt for a table. Round probabilities to 4 decimals, z and t to 2, SE to 4. Show the formula, the plug-in, the number, then the sentence.</div>')
+A.append('<div class="box">THE FIVE SENTENCES THEY GRADE: (1) hypotheses H₀ : parameter = value vs H₁ : parameter &lt;, &gt; or ≠ value, plus "left / right / two-tailed"; (2) conditions, each one written and checked with the numbers; (3) formula → plug in → test statistic or interval; (4) decision: "z₀ = −2.11 is in the rejection region (z &lt; −1.645) → reject H₀"; (5) conclusion in context: "There is (not) sufficient evidence at α = 0.05 to conclude that …" / "We are 95% confident the true [parameter] is between … and …".</div>')
+
+# ---------------- Q1
+A.append('<h2>Q1 (6 pts) — SAMPLING DISTRIBUTION OF THE SAMPLE MEAN x̄ (Ch 7.1)</h2>')
+A.append(quote('"The charge life of a lithium-ion battery is approximately normal with μ = 90 minutes and σ = 35 minutes."'))
+A.append(recipe(["<b>One value X:</b> " + M(r"z=\frac{x-\mu}{\sigma}") + " → hint gives the area to the LEFT → above = 1 − left.",
+                 "<b>Sample mean x̄ of n values:</b> mean " + M(r"\mu_{\bar x}=\mu") + ", standard error " + M(r"\sigma_{\bar x}=\frac{\sigma}{\sqrt n}") + " (smaller than σ!), then " + M(r"z=\frac{\bar x-\mu}{\sigma/\sqrt n}") + ".",
+                 "<b>Shape:</b> normal if the population is normal (any n) or if n ≥ 30 (Central Limit Theorem). Skewed population and n &lt; 30 → can't do it.",
+                 "<b>Unusual</b> = probability below 0.05."]))
+A.append(part("(a)", "P(a battery lasts more than 100 minutes); unusual?", wd("one battery → use σ = 35. \"more than\" → 1 − left area") + D(r"z=\frac{100-90}{35}=\frac{10}{35}=%s\ \to\ \text{hint: area to the left}=%s" % (f2(z1a), f4(L(z1a)))) + last(r"P(X>100)=1-%s=%s" % (f4(L(z1a)), f4(p1a)), f4(p1a)) + say(f"P = {f4(p1a)} is not below 0.05 → not unusual.")))
+A.append(part("(b)", "describe the sampling distribution of x̄ for n = 10", wd("three things: shape, mean, standard error") + D(r"\mu_{\bar x}=\mu=90\qquad \sigma_{\bar x}=\frac{\sigma}{\sqrt n}=\frac{35}{\sqrt{10}}=\frac{35}{3.1623}=%s" % f2(se1r)) + say(f"x̄ is approximately normal (the population is normal) with mean 90 minutes and standard error {f2(se1r)} minutes.") + ans(f"normal, μx̄ = 90, σx̄ = {f2(se1r)}")))
+A.append(part("(c)", "P(sample mean of 10 batteries &gt; 100); unusual?", wd("sample mean → use the standard error 11.07, not 35") + D(r"z=\frac{\bar x-\mu}{\sigma/\sqrt n}=\frac{100-90}{%s}=%s\ \to\ \text{hint: left}=%s" % (f2(se1r), f2(z1c), f4(L(z1c)))) + last(r"P(\bar X>100)=1-%s=%s" % (f4(L(z1c)), f4(p1c)), f4(p1c)) + say(f"{f4(p1c)} ≥ 0.05 → not unusual (but less likely than for one battery, because averages vary less).") + watch("the only difference between (a) and (c) is dividing by √n. Forgetting √n gives (a)'s answer again.")))
+A.append(part("(d)", "if asked: P(x̄ &lt; 80) for n = 10 · P(85 &lt; x̄ &lt; 95)", wd("\"less than\" → the left area · \"between\" → bigger left − smaller left") + D(r"z=\frac{80-90}{%s}=%s\to P(\bar X<80)=%s" % (f2(se1r), f2(z1d), f4(p1d))) + last(r"z=\pm\frac{5}{%s}=\pm%s\to %s-%s=%s" % (f2(se1r), f2(z1e), f4(L(z1e)), f4(L(-z1e)), f4(p1e)), f"{f4(p1d)} · {f4(p1e)}")))
+A.append(part("(e)", "if asked: the population is skewed, not normal", wd("n = 10 → too small: the shape of x̄ is unknown, you cannot compute the probability (say so). n ≥ 30 → the CLT makes x̄ approximately normal anyway: e.g. n = 49 →") + D(r"\sigma_{\bar x}=\frac{35}{\sqrt{49}}=\frac{35}{7}=5.00") + last(r"z=\frac{100-90}{5}=2.00\to P(\bar X>100)=1-0.9772=0.0228", "0.0228 → unusual")))
+A.append(part("(f)", "if asked backwards: the sample mean that cuts off the top 5% (n = 10)", wd("top 5% → left area 0.95 → hint z = 1.645 → x̄ = μ + z·σx̄") + last(r"\bar x=90+1.645(%s)=%s" % (f2(se1r), x1g), f"{x1g} minutes")))
+
+# ---------------- Q2
+A.append('<h2>Q2 (4 pts) — SAMPLING DISTRIBUTION OF THE SAMPLE PROPORTION p̂ (Ch 7.2)</h2>')
+A.append(quote('"25% of adults report trouble falling asleep. (a) In a random sample of 200 adults, P(fewer than 20% report trouble)? (b) 62 of 200 college students report it — what might you conclude?"'))
+A.append(recipe(["<b>Set up:</b> p = the population percent as a decimal, n = sample size. " + M(r"\mu_{\hat p}=p,\qquad \sigma_{\hat p}=\sqrt{\frac{p(1-p)}{n}}"),
+                 "<b>Check</b> np(1 − p) ≥ 10 and n ≤ 0.05N → p̂ is approximately normal.",
+                 "<b>Convert</b> the percent asked about to a decimal, " + M(r"z=\frac{\hat p-p}{\sigma_{\hat p}}") + " → hint = left area → fewer than: left · more than: 1 − left · between: subtract.",
+                 "<b>\"What might you conclude?\"</b> = compute P(p̂ this extreme or more) — below 0.05 → unusual → this group differs from the population."]))
+A.append(part("(a)", "P(fewer than 20% of 200 report trouble)", wd("p = 0.25, n = 200; check 200(0.25)(0.75) = 37.5 ≥ 10 ✓ (and 200 adults is under 5% of all adults) → normal") + D(r"\sigma_{\hat p}=\sqrt{\frac{0.25(0.75)}{200}}=\sqrt{%s}=%s" % (f"{p2*(1-p2)/n2:.7f}", f4(se2r))) + D(r"z=\frac{0.20-0.25}{%s}=\frac{-0.05}{%s}=%s\ \to\ \text{hint: left}=%s" % (f4(se2r), f4(se2r), f2(z2a), f4(p2a))) + last(r"P(\hat p<0.20)=%s" % f4(p2a), f4(p2a))))
+A.append(part("(b)", "62 of 200 college students report trouble — conclude?", wd("turn the count into p̂, find how unlikely it is under p = 0.25") + D(r"\hat p=\frac{62}{200}=%s\qquad z=\frac{%s-0.25}{%s}=%s\ \to\ \text{left}=%s" % (f2(ph2b), f2(ph2b), f4(se2r), f2(z2b), f4(L(z2b)))) + last(r"P(\hat p\ge %s)=1-%s=%s" % (f2(ph2b), f4(L(z2b)), f4(p2b)), f4(p2b)) + say(f"{f4(p2b)} &lt; 0.05 → unusual if college students were like all adults → college students appear MORE likely to have sleep problems than the general adult population.")))
+A.append(part("(c)", "if asked: P(more than 30%) · P(between 22% and 28%)", wd("same σp̂ = " + f4(se2r)) + D(r"z=\frac{0.30-0.25}{%s}=%s\to 1-%s=%s" % (f4(se2r), f2(z2c), f4(L(z2c)), f4(p2c))) + last(r"z=\pm\frac{0.03}{%s}=\pm%s\to %s-%s=%s" % (f4(se2r), f2(z2d), f4(L(z2d)), f4(L(-z2d)), f4(p2d)), f"{f4(p2c)} · {f4(p2d)}")))
+A.append(part("(d)", "if asked: \"describe the sampling distribution of p̂\"", say(f"p̂ is approximately normal because np(1 − p) = 37.5 ≥ 10 and n ≤ 0.05N, with mean μp̂ = 0.25 and standard error σp̂ = {f4(se2r)}.") + watch("σp̂ uses the POPULATION p (0.25), not the sample p̂. If np(1 − p) &lt; 10, say the normal model does not apply.")))
+
+# ---------------- Q3
+A.append('<h2>Q3 (12 pts) — CONFIDENCE INTERVAL FOR A PROPORTION p (Ch 8.1)</h2>')
+A.append(quote('"A survey of 1,850 adults found that 512 received a flu vaccination. (a) point estimate (b) verify conditions (c) 95% CI (zα/2 = 1.96) (d) interpret (e) sample size for a 3% margin of error at 95%."'))
+A.append(recipe(["<b>Point estimate</b> " + M(r"\hat p=\frac{x}{n}") + " (4 decimals).",
+                 "<b>Conditions (write all three):</b> random sample · " + M(r"n\hat p(1-\hat p)\ge 10") + " (compute it) · n ≤ 0.05N (sample is under 5% of the population).",
+                 "<b>Interval:</b> " + M(r"\hat p\pm z_{\alpha/2}\sqrt{\frac{\hat p(1-\hat p)}{n}}") + " — the hint gives zα/2 (90%: 1.645 · 95%: 1.96 · 99%: 2.575). SE first, then E = z·SE, then p̂ − E and p̂ + E.",
+                 "<b>Interpret:</b> \"We are 95% confident that the true proportion of all [population] who [trait] is between __ and __.\"",
+                 "<b>Sample size:</b> " + M(r"n=\hat p(1-\hat p)\left(\frac{z_{\alpha/2}}{E}\right)^2") + "; no prior estimate → " + M(r"n=0.25\left(\frac{z_{\alpha/2}}{E}\right)^2") + ". E is the margin as a decimal (3% = 0.03). ALWAYS round UP to a whole number."]))
+A.append(part("(a)", "point estimate", last(r"\hat p=\frac{x}{n}=\frac{512}{1850}=%s" % f4(ph3r), f4(ph3r))))
+A.append(part("(b)", "verify the conditions", say(f"(1) The 1,850 adults are a random sample. (2) np̂(1 − p̂) = 1850({f4(ph3r)})({f4(1-ph3r)}) = {1850*ph3r*(1-ph3r):.1f} ≥ 10 ✓. (3) 1,850 is less than 5% of all adults (n ≤ 0.05N) ✓, so the observations are independent and p̂ is approximately normal.") + ans("all three conditions hold")))
+A.append(part("(c)", "95% confidence interval (zα/2 = 1.96)", wd("SE → margin of error → subtract and add") + D(r"SE=\sqrt{\frac{\hat p(1-\hat p)}{n}}=\sqrt{\frac{%s(%s)}{1850}}=\sqrt{%s}=%s" % (f4(ph3r), f4(1-ph3r), f"{ph3r*(1-ph3r)/n3:.8f}", f4(se3r))) + D(r"E=z_{\alpha/2}\cdot SE=1.96(%s)=%s" % (f4(se3r), f4(E3))) + last(r"\hat p\pm E=%s\pm %s\ \Rightarrow\ (%s,\ %s)" % (f4(ph3r), f4(E3), f4(lo3), f4(hi3)), f"({f4(lo3)}, {f4(hi3)})")))
+A.append(part("(d)", "interpret", say(f"We are 95% confident that the true proportion of all adults who received a flu vaccination in the past year is between {f4(lo3)} and {f4(hi3)} (about {100*lo3:.1f}% to {100*hi3:.1f}%).") + watch("do NOT say \"95% probability that p is in the interval\" or \"95% of adults\". The confidence is in the method.")))
+A.append(part("(e)", "sample size for E = 3% at 95%, using p̂ from (a)", D(r"n=\hat p(1-\hat p)\left(\frac{z_{\alpha/2}}{E}\right)^2=%s(%s)\left(\frac{1.96}{0.03}\right)^2" % (f4(ph3r), f4(1-ph3r))) + D(r"=%s(%s)=%s" % (f4(ph3r*(1-ph3r)), f"{(1.96/0.03)**2:.2f}", f"{nq3:.1f}")) + last(r"\text{round UP}\ \Rightarrow\ n=%d" % n3need, f"{n3need} adults") + watch("849.4 rounds UP to 850, never down. If the question gives no prior estimate, use 0.25: n = 0.25(1.96/0.03)² = %.1f → %d." % (n3none, n3none_c))))
+A.append(part("(f)", "if asked: 90% or 99% interval (hint gives zα/2)", D(r"90\%%:\ E=1.645(%s)=%s\Rightarrow(%s,\ %s)" % (f4(se3r), f4(E3_90), f4(round(ph3r-E3_90,4)), f4(round(ph3r+E3_90,4)))) + last(r"99\%%:\ E=2.575(%s)=%s\Rightarrow(%s,\ %s)" % (f4(se3r), f4(E3_99), f4(round(ph3r-E3_99,4)), f4(round(ph3r+E3_99,4))), "wider as confidence rises") + wd("Higher confidence → bigger z → wider interval. Bigger n → smaller SE → narrower interval. Margin of error from a printed interval: E = (upper − lower)/2; point estimate = the middle.")))
+
+# ---------------- Q4
+A.append('<h2>Q4 (8 pts) — CONFIDENCE INTERVAL FOR A MEAN μ, σ unknown → t (Ch 8.2)</h2>')
+A.append(quote('"n = 48 office employees: x̄ = 2.85 cups, s = 1.40 cups. (a) conditions (b) 95% CI (hint: df = 47, tα/2 ≈ 2.01) (c) interpret."'))
+A.append(recipe(["<b>Conditions (write them):</b> random sample · population normal OR n ≥ 30 (CLT) · no outliers · n ≤ 0.05N.",
+                 "<b>Interval:</b> " + M(r"\bar x\pm t_{\alpha/2}\cdot\frac{s}{\sqrt n}") + ", df = n − 1; the hint gives tα/2. s/√n first, then E, then x̄ − E and x̄ + E.",
+                 "<b>Interpret:</b> \"We are 95% confident that the mean [variable] of all [population] is between __ and __ [units].\"",
+                 "<b>Sample size for a mean:</b> " + M(r"n=\left(\frac{z_{\alpha/2}\,s}{E}\right)^2") + " rounded UP (uses z, not t)."]))
+A.append(part("(a)", "assumptions / conditions", say("(1) The 48 employees are a simple random sample. (2) n = 48 ≥ 30, so by the Central Limit Theorem x̄ is approximately normal even if coffee consumption is not (no outliers assumed). (3) 48 is less than 5% of all office employees, so the observations are independent. σ is unknown, so we use the t-distribution with df = n − 1 = 47.")))
+A.append(part("(b)", "95% CI (tα/2 = 2.01)", D(r"\frac{s}{\sqrt n}=\frac{1.40}{\sqrt{48}}=\frac{1.40}{6.9282}=%s" % f4(sem4r)) + D(r"E=t_{\alpha/2}\cdot\frac{s}{\sqrt n}=2.01(%s)=%s" % (f4(sem4r), f4(E4))) + last(r"\bar x\pm E=2.85\pm %s\ \Rightarrow\ (%s,\ %s)" % (f"{E4:.2f}", f2(lo4), f2(hi4)), f"({f2(lo4)}, {f2(hi4)}) cups")))
+A.append(part("(c)", "interpret", say(f"We are 95% confident that the mean number of cups of coffee per day for all office employees is between {f2(lo4)} and {f2(hi4)} cups.")))
+A.append(part("(d)", "if asked: 90% (t ≈ 1.68) or 99% (t ≈ 2.68) with the same data", D(r"E_{90}=1.68(%s)=%s\Rightarrow(%s,\ %s)" % (f4(sem4r), f2(E4_90), f2(round(xb4-E4_90,2)), f2(round(xb4+E4_90,2)))) + last(r"E_{99}=2.68(%s)=%s\Rightarrow(%s,\ %s)" % (f4(sem4r), f2(E4_99), f2(round(xb4-E4_99,2)), f2(round(xb4+E4_99,2))), "use the printed t")))
+A.append(part("(e)", "if asked: \"is 3 cups a plausible mean?\" / \"is 2 cups?\"", wd(f"inside the 95% interval ({f2(lo4)} to {f2(hi4)}) → plausible; outside → not plausible at 95%") + ans("3 → plausible · 2 → not plausible")))
+A.append(part("(f)", "if asked: a small sample (n = 15)", say("With n &lt; 30 the CLT does not apply: we must assume the population is approximately normal with no outliers (a normal probability plot roughly linear, boxplot without outliers). Then the same formula with df = 14 and the printed t.")))
+A.append(part("(g)", "if asked: sample size to estimate μ within E = 0.25 cup at 95%", last(r"n=\left(\frac{z_{\alpha/2}\,s}{E}\right)^2=\left(\frac{1.96(1.40)}{0.25}\right)^2=(%s)^2=%s\to %d" % (f"{1.96*s4/0.25:.3f}", f"{(1.96*s4/0.25)**2:.1f}", n4need), f"{n4need} employees")))
+
+# ---------------- matched pairs + concepts
+A.append('<h2>IF THEY ASK MATCHED PAIRS (dependent samples, Ch 10.2)</h2>')
+A.append(wd("Dependent = the same subject measured twice (before/after) or natural pairs → work with the DIFFERENCES d = first − second, then it is a one-sample t on the d's: " + M(r"\bar d,\ s_d,\quad t_0=\frac{\bar d}{s_d/\sqrt n},\ df=n-1;\quad CI:\ \bar d\pm t_{\alpha/2}\frac{s_d}{\sqrt n}") + ". Independent = two separate groups (Q8/Q9)."))
+A.append(part("(ex)", "weight-loss drug, 5 subjects, before − after = 10, 5, 5, 15, 25. Does it reduce weight? (α = 0.05, hint tα = 2.132, df 4; tα/2 = 2.776)", D(r"\bar d=\frac{10+5+5+15+25}{5}=\frac{60}{5}=12") + D(r"s_d=\sqrt{\frac{\sum(d-\bar d)^2}{n-1}}=\sqrt{\frac{(-2)^2+(-7)^2+(-7)^2+3^2+13^2}{4}}") + D(r"=\sqrt{\frac{4+49+49+9+169}{4}}=\sqrt{\frac{280}{4}}=\sqrt{70}=%s" % f4(sdd_r)) + D(r"H_0:\ \mu_d=0\qquad H_1:\ \mu_d>0\ (\text{weight went down})") + D(r"t_0=\frac{\bar d}{s_d/\sqrt n}=\frac{12}{%s/\sqrt5}=\frac{12}{%s}=%s>2.132" % (f4(sdd_r), f4(semd_r), f2(tmp))) + last(r"95\%%\ CI:\ 12\pm 2.776(%s)=12\pm %s\Rightarrow(%s,\ %s)" % (f4(semd_r), f2(Emp), f2(12-Emp), f2(12+Emp)), "reject H₀ — the drug reduces weight") + watch("conditions: random sample / matched-pairs design, differences normal with no outliers (or n ≥ 30). Define the direction of d and keep it.")))
+A.append('<h2>CONCEPTS THEY CAN ASK IN WORDS</h2><ul class="small">'
+ '<li><b>Point estimate</b> = one number (p̂, x̄); <b>confidence interval</b> = a range built so that 95% of all such intervals (over many samples) capture the parameter. <b>Margin of error</b> = critical value × standard error; it shrinks with bigger n and grows with higher confidence.</li>'
+ '<li><b>Standard error</b> = the SD of the statistic: σ/√n for x̄, √(p(1−p)/n) for p̂. <b>CLT:</b> x̄ is approximately normal for n ≥ 30 whatever the population shape; for n &lt; 30 the population must be normal.</li>'
+ '<li><b>Null H₀</b> = no change / equals the claimed value (always =). <b>Alternative H₁</b> = what the researcher wants evidence for (&lt;, &gt;, ≠). <b>α</b> = P(Type I error) = rejecting a true H₀. <b>Type II</b> = not rejecting a false H₀ (probability β). <b>P-value</b> = probability of a result at least this extreme if H₀ were true; small P (&lt; α) → reject.</li>'
+ '<li><b>CI ↔ two-tailed test:</b> the value in H₀ outside the (1 − α) interval ⇔ reject H₀ at α. <b>Statistically significant</b> = detectable, not necessarily important (practical significance). <b>Independent vs dependent samples:</b> different individuals vs the same individuals measured twice (pairs).</li>'
+ '<li><b>t vs z:</b> z when σ is known or the parameter is a proportion; t when σ is unknown and we use s (df = n − 1). The t curve is wider (more tail area) and approaches z as n grows.</li></ul>')
+
+
+# ============================================================ SIDE B
+B = []
+B.append('<div class="box">HYPOTHESIS TEST — the same 5 steps every time: ① H₀ (=) and H₁ (&lt;, &gt;, ≠) + name the tail ② α and the conditions (write and check them) ③ test statistic (formula → plug in → number) ④ decision: classical = compare with the printed critical value (rejection region) · P-value = compare the printed probability with α (P &lt; α → reject) ⑤ conclusion in context. "Reject H₀" = "there IS sufficient evidence for H₁". "Do not reject H₀" = "there is NOT sufficient evidence for H₁" — never "accept H₀", never "H₀ is true".</div>')
+B.append('<div class="rrs">' + rr_fig("left", 1.645, "LEFT-tailed H₁: &lt; · reject if z₀ &lt; −zα") + rr_fig("right", 1.645, "RIGHT-tailed H₁: &gt; · reject if z₀ &gt; zα") + rr_fig("two", 1.96, "TWO-tailed H₁: ≠ · reject if |z₀| &gt; zα/2") + '</div>')
+B.append('<p class="small"><b>Critical values the hints will print</b> (z or t, the tail is yours to pick): one-tailed α = 0.05 → 1.645 (t: look for tα with df = n − 1, e.g. 1.67 for df 63) · two-tailed α = 0.05 → ±1.96 (t: tα/2, e.g. 2.01 for df 47) · one-tailed α = 0.01 → 2.33 · two-tailed α = 0.01 → ±2.575 · α = 0.10: 1.28 one-tailed, ±1.645 two-tailed. A negative H₁ (&lt;) uses the NEGATIVE critical value. <b>P-value from a hint</b> (hint = area to the left of z₀): left-tailed P = left area · right-tailed P = 1 − left area · two-tailed P = 2 × (smaller tail).</p>')
+
+# ---------------- Q5
+B.append('<h2>Q5 (10 pts) — ONE-SAMPLE z-TEST FOR A PROPORTION (Ch 9.2)</h2>')
+B.append(quote('"Nationally p₀ = 0.42 get a flu vaccine. A researcher believes the county rate is LOWER. n = 300, x = 108. α = 0.05. (a) hypotheses + type (b) assumptions (c) test statistic (d) critical value decision (hint zα = 1.645) (e) conclusion."'))
+B.append(recipe(["<b>H₀: p = p₀</b> (the claimed/national value). <b>H₁</b> copies the researcher's words: lower → p &lt; p₀ (left) · higher → p &gt; p₀ (right) · different → p ≠ p₀ (two).",
+                 "<b>Conditions:</b> random sample · " + M(r"np_0(1-p_0)\ge 10") + " (use p₀, NOT p̂) · n ≤ 0.05N.",
+                 M(r"\hat p=\frac{x}{n},\qquad z_0=\frac{\hat p-p_0}{\sqrt{\frac{p_0(1-p_0)}{n}}}") + " — the SE uses p₀.",
+                 "<b>Decision:</b> left: reject if z₀ &lt; −zα · right: reject if z₀ &gt; zα · two: reject if |z₀| &gt; zα/2. Or P-value &lt; α → reject.",
+                 "<b>Conclusion sentence</b> in the problem's words."]))
+B.append(part("(a)", "hypotheses and type of test", last(r"H_0:\ p=0.42\qquad H_1:\ p<0.42", "left-tailed") + say("H₀: p = 0.42 vs H₁: p &lt; 0.42; \"lower than\" → left-tailed test about a population proportion.")))
+B.append(part("(b)", "assumptions", say(f"(1) The 300 adults are a random sample from the county. (2) np₀(1 − p₀) = 300(0.42)(0.58) = {300*0.42*0.58:.2f} ≥ 10 ✓. (3) 300 is less than 5% of the county's adults (n ≤ 0.05N) ✓ → the z-test is valid.")))
+B.append(part("(c)", "test statistic", D(r"\hat p=\frac{x}{n}=\frac{108}{300}=%s" % f2(ph5)) + D(r"SE=\sqrt{\frac{p_0(1-p_0)}{n}}=\sqrt{\frac{0.42(0.58)}{300}}=\sqrt{%s}=%s" % (f"{0.42*0.58/300:.6f}", f4(se5r))) + last(r"z_0=\frac{\hat p-p_0}{SE}=\frac{%s-0.42}{%s}=\frac{-0.06}{%s}=%s" % (f2(ph5), f4(se5r), f4(se5r), f2(z5)), f"z₀ = {f2(z5)}")))
+B.append(part("(d)", "critical value approach (zα = 1.645)", wd("left-tailed → the critical value is NEGATIVE: −1.645; rejection region z &lt; −1.645") + last(r"z_0=%s<-1.645\ \Rightarrow\ \text{in the rejection region}" % f2(z5), "reject H₀")))
+B.append(part("(e)", "conclusion", say("Reject H₀. There is sufficient evidence at the α = 0.05 level of significance to conclude that the flu vaccination rate in this county is lower than the national rate of 42%.")))
+B.append(part("(f)", "if asked: P-value approach (hint: area to the left of −2.11 is " + f4(pv5) + ")", wd("left-tailed → P-value = left area") + last(r"P=%s<\alpha=0.05" % f4(pv5), "reject H₀ (same decision)") + wd(f"right-tailed would be 1 − left; two-tailed: P = 2({f4(pv5)}) = {f4(2*pv5)} — still &lt; 0.05 → reject.")))
+B.append(part("(g)", "if switched: \"higher than 42%\" (right-tailed) · \"different from 42%\" (two-tailed)", wd("same z₀; only H₁ and the rejection region change") + D(r"H_1:\ p>0.42:\ \text{reject if } z_0>1.645;\ -2.11\text{ is not} \Rightarrow \text{do not reject}") + last(r"H_1:\ p\ne 0.42:\ \text{reject if } |z_0|>1.96;\ |-2.11|=2.11>1.96 \Rightarrow \text{reject}", "right: do not reject · two: reject") + say("Do-not-reject wording: \"There is not sufficient evidence at α = 0.05 to conclude that the county rate is higher than 42%.\"")))
+B.append(part("(h)", "if asked: Type I / Type II error in context", say("Type I (prob. α = 0.05): concluding the county's rate is lower than 42% when it really is not. Type II: failing to detect that the rate is lower when it really is. A smaller α makes Type I rarer and Type II more common.")))
+
+# ---------------- Q6
+B.append('<h2>Q6 (10 pts) — ONE-SAMPLE t-TEST FOR A MEAN (Ch 9.3)</h2>')
+B.append(quote('"Guidelines: at least 2.0 L of water per day. Do adults drink LESS on average? n = 64, x̄ = 1.85, s = 0.55, α = 0.05. (a) hypotheses (b) assumptions (c) test statistic t (d) decision (hint tα ≈ −1.67) (e) conclusion."'))
+B.append(recipe(["<b>H₀: μ = μ₀</b> (the claimed value) · <b>H₁</b> from the words: less → μ &lt; μ₀ · more → μ &gt; μ₀ · differs → μ ≠ μ₀.",
+                 "<b>Conditions:</b> random sample · normal population OR n ≥ 30 · no outliers · n ≤ 0.05N. σ unknown → t with df = n − 1.",
+                 M(r"t_0=\frac{\bar x-\mu_0}{s/\sqrt n}") + " — compute s/√n first.",
+                 "<b>Decision:</b> compare t₀ with the printed tα (one tail) or ±tα/2 (two tails); or P-value &lt; α.",
+                 "<b>Conclusion</b> in context."]))
+B.append(part("(a)", "hypotheses", last(r"H_0:\ \mu=2.0\qquad H_1:\ \mu<2.0", "left-tailed") + say("\"less than the recommended 2.0 liters\" → H₁: μ &lt; 2.0.")))
+B.append(part("(b)", "assumptions", say("(1) The 64 adults are a random sample. (2) n = 64 ≥ 30, so x̄ is approximately normal by the CLT (no outliers assumed). (3) 64 adults is under 5% of all adults → independent. σ unknown → one-sample t-test with df = 63.")))
+B.append(part("(c)", "test statistic", D(r"\frac{s}{\sqrt n}=\frac{0.55}{\sqrt{64}}=\frac{0.55}{8}=%s" % f"{sem6:.5f}") + last(r"t_0=\frac{\bar x-\mu_0}{s/\sqrt n}=\frac{1.85-2.0}{%s}=\frac{-0.15}{%s}=%s" % (f"{sem6:.5f}", f"{sem6:.5f}", f2(t6)), f"t₀ = {f2(t6)}")))
+B.append(part("(d)", "critical value decision (tα ≈ −1.67, df = 63)", wd("left-tailed → rejection region t &lt; −1.67") + last(r"t_0=%s<-1.67" % f2(t6), "reject H₀")))
+B.append(part("(e)", "conclusion", say("Reject H₀. There is sufficient evidence at α = 0.05 to conclude that adults drink less than 2.0 liters of water per day on average.")))
+B.append(part("(f)", "if switched: \"more than 2.0\" · \"different from 2.0\" (hint tα/2 ≈ 2.00)", D(r"H_1:\ \mu>2.0:\ \text{reject if } t_0>1.67;\ -2.18 \text{ is not} \Rightarrow \text{do not reject}") + last(r"H_1:\ \mu\ne 2.0:\ \text{reject if } |t_0|>2.00;\ 2.18>2.00 \Rightarrow \text{reject}", "right: do not reject · two: reject")))
+B.append(part("(g)", "if asked: P-value approach (hint gives the probability, e.g. P(T &lt; −2.18) ≈ 0.016)", last(r"P\approx 0.016<0.05", "reject H₀") + wd("two-tailed P = 2(0.016) = 0.032. Fail-to-reject example: P = 0.12 &gt; 0.05 → do not reject → \"not sufficient evidence\".")))
+B.append(part("(h)", "if asked: small n (say n = 12) · σ known", say("n &lt; 30: must state that the population is approximately normal with no outliers; same t formula, df = 11. If σ (population SD) is GIVEN, use z = (x̄ − μ₀)/(σ/√n) and the z critical value instead of t.") + watch("statistically significant ≠ practically important: a huge n can make a tiny difference (29.0 vs 29.3 minutes) significant.")))
+
+# ---------------- Q7
+B.append('<h2>Q7 (8 pts) — TWO PROPORTIONS: CI for p₁ − p₂ (Ch 10.1)</h2>')
+B.append(quote('"2021: 420 of 600 support remote work. 2025: 495 of 700. (a) conditions (b) 90% CI for p₂₀₂₅ − p₂₀₂₁ (hint zα/2 = 1.645) (c) interpret."'))
+B.append(recipe(["<b>Conditions:</b> two independent random samples · " + M(r"n_1\hat p_1(1-\hat p_1)\ge 10\ \text{and}\ n_2\hat p_2(1-\hat p_2)\ge 10") + " · each n ≤ 0.05N.",
+                 "<b>Order matters:</b> group 1 = the one written first in \"p₁ − p₂\". " + M(r"\hat p_1=\frac{x_1}{n_1},\ \hat p_2=\frac{x_2}{n_2}") + ".",
+                 "<b>CI:</b> " + M(r"(\hat p_1-\hat p_2)\pm z_{\alpha/2}\sqrt{\frac{\hat p_1(1-\hat p_1)}{n_1}+\frac{\hat p_2(1-\hat p_2)}{n_2}}") + " (each sample's own p̂ in the SE).",
+                 "<b>Interpret:</b> interval contains 0 → no significant difference · entirely positive → p₁ &gt; p₂ · entirely negative → p₁ &lt; p₂."]))
+B.append(part("(a)", "conditions", say(f"(1) The two surveys are independent random samples. (2) n₁p̂₁(1 − p̂₁) = 700({f4(ph7a)})({f4(1-ph7a)}) = {n7a*ph7a*(1-ph7a):.1f} ≥ 10 and n₂p̂₂(1 − p̂₂) = 600(0.70)(0.30) = {n7b*ph7b*(1-ph7b):.0f} ≥ 10 ✓. (3) Each sample is under 5% of all adults ✓.")))
+B.append(part("(b)", "90% CI for p₂₀₂₅ − p₂₀₂₁ (zα/2 = 1.645)", D(r"\hat p_{2025}=\frac{495}{700}=%s\qquad \hat p_{2021}=\frac{420}{600}=%s\qquad \hat p_1-\hat p_2=%s" % (f4(ph7a), f4(ph7b), f4(d7))) + D(r"SE=\sqrt{\frac{\hat p_1(1-\hat p_1)}{n_1}+\frac{\hat p_2(1-\hat p_2)}{n_2}}=\sqrt{\frac{%s(%s)}{700}+\frac{0.70(0.30)}{600}}" % (f4(ph7a), f4(1-ph7a))) + D(r"=\sqrt{%s+%s}=\sqrt{%s}=%s" % (f"{ph7a*(1-ph7a)/n7a:.7f}", f"{ph7b*(1-ph7b)/n7b:.7f}", f"{ph7a*(1-ph7a)/n7a + ph7b*(1-ph7b)/n7b:.7f}", f4(se7r))) + D(r"E=1.645(%s)=%s" % (f4(se7r), f4(E7))) + last(r"%s\pm %s\ \Rightarrow\ (%s,\ %s)" % (f4(d7), f4(E7), f4(lo7), f4(hi7)), f"({f4(lo7)}, {f4(hi7)})")))
+B.append(part("(c)", "interpret", say(f"We are 90% confident that the difference in the proportion of adults supporting remote work (2025 minus 2021) is between {f4(lo7)} and {f4(hi7)}. Because the interval contains 0, there is no significant difference between the two years.")))
+B.append(part("(d)", "if asked: TEST whether the 2025 proportion differs from 2021 (α = 0.10, hint zα/2 = 1.645)", wd("the test POOLS the two samples for the SE (the CI does not)") + D(r"H_0:\ p_1=p_2\qquad H_1:\ p_1\ne p_2") + D(r"\text{pooled }\hat p=\frac{x_1+x_2}{n_1+n_2}=\frac{495+420}{700+600}=\frac{915}{1300}=%s" % f4(pp7)) + D(r"SE=\sqrt{\hat p(1-\hat p)\left(\frac{1}{n_1}+\frac{1}{n_2}\right)}") + D(r"=\sqrt{%s(%s)\left(\frac{1}{700}+\frac{1}{600}\right)}=\sqrt{%s}=%s" % (f4(pp7), f4(1-pp7), f"{pp7*(1-pp7)*(1/n7a+1/n7b):.7f}", f4(sep7r))) + last(r"z_0=\frac{\hat p_1-\hat p_2}{SE}=\frac{%s}{%s}=%s;\ |%s|<1.645" % (f4(d7), f4(sep7r), f2(z7), f2(z7)), "do not reject H₀") + say("There is not sufficient evidence at α = 0.10 that support for remote work changed between 2021 and 2025. (One-tailed \"increased\": H₁: p₁ &gt; p₂, reject if z₀ &gt; 1.28 at α = 0.10 — 0.28 is not.)")))
+
+# ---------------- Q8
+B.append('<h2>Q8 (10 pts) — TWO INDEPENDENT MEANS: t-TEST (Ch 10.3)</h2>')
+B.append(quote('"Program A: n = 16, x̄ = 28.4, s = 5.6. Program B: n = 14, x̄ = 33.1, s = 6.2. Independent, normal. Test for DIFFERENT mean recovery times at α = 0.05. (a) hypotheses (b) test statistic (c) decision with df ≈ 26, tα/2 = 2.06 (d) conclusion."'))
+B.append(recipe(["<b>H₀: μ₁ = μ₂</b> (or μ₁ − μ₂ = 0); H₁: ≠ (different), &lt; or &gt; (one group lower/higher). Group 1 = the first one named.",
+                 "<b>Conditions:</b> independent random samples · each population normal OR each n ≥ 30 · no outliers · n ≤ 0.05N.",
+                 M(r"t_0=\frac{\bar x_1-\bar x_2}{\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}}") + " — square each s, divide by its own n, add, √.",
+                 "<b>df:</b> use the printed df; if none is printed, the smaller of n₁ − 1 and n₂ − 1.",
+                 "<b>Decision:</b> two-tailed: reject if |t₀| &gt; tα/2 · one-tailed: compare with ±tα. Conclusion in context."]))
+B.append(part("(a)", "hypotheses", last(r"H_0:\ \mu_A=\mu_B\qquad H_1:\ \mu_A\ne\mu_B", "two-tailed")))
+B.append(part("(b)", "test statistic", D(r"\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}=\frac{5.6^2}{16}+\frac{6.2^2}{14}=\frac{31.36}{16}+\frac{38.44}{14}=%s+%s=%s" % (f4(sA**2/nA), f4(sB**2/nB), f4(v8))) + last(r"t_0=\frac{\bar x_A-\bar x_B}{\sqrt{%s}}=\frac{28.4-33.1}{%s}=\frac{-4.7}{%s}=%s" % (f4(v8), f4(se8r), f4(se8r), f2(t8)), f"t₀ = {f2(t8)}")))
+B.append(part("(c)", "classical decision (df ≈ 26, tα/2 = 2.06)", wd("two-tailed → rejection region t &lt; −2.06 or t &gt; 2.06") + last(r"|t_0|=%s>2.06" % f2(abs(t8)), "reject H₀")))
+B.append(part("(d)", "conclusion", say("Reject H₀. There is sufficient evidence at α = 0.05 that the two physical therapy programs have different mean recovery times (Program A's sample mean is lower).")))
+B.append(part("(e)", "if switched: one-tailed \"A recovers FASTER (shorter) than B\" (hint tα = 1.71, df 26)", last(r"H_1:\ \mu_A<\mu_B;\ \text{reject if } t_0<-1.71;\ %s<-1.71" % f2(t8), "reject H₀") + wd("\"A slower than B\": H₁: μA &gt; μB, reject if t₀ &gt; 1.71 → −2.17 is not → do not reject.")))
+B.append(part("(f)", "if asked: 95% CI for μA − μB instead (tα/2 = 2.06)", D(r"(\bar x_A-\bar x_B)\pm t_{\alpha/2}\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}") + last(r"=-4.7\pm 2.06(%s)=-4.7\pm %s\Rightarrow(%s,\ %s)" % (f4(se8r), f2(E8), f2(lo8), f2(hi8)), f"({f2(lo8)}, {f2(hi8)}) days") + wd("entirely negative → μA &lt; μB (A is faster by 0.2 to 9.2 days); 0 not inside → agrees with rejecting H₀.")))
+
+# ---------------- Q9
+B.append('<h2>Q9 (8 pts) — TWO INDEPENDENT MEANS: CI for μ₁ − μ₂ (Ch 10.3)</h2>')
+B.append(quote('"Diet A: n = 35, x̄ = 18.6, s = 7.4. Diet B: n = 30, x̄ = 13.2, s = 6.8. 95% CI for μ₁ − μ₂ with df ≈ 63, tα/2 = 2.00. (a) point estimate (b) interval (c) interpret."'))
+B.append(recipe(["<b>Point estimate</b> x̄₁ − x̄₂ (keep the order of the question).",
+                 "<b>CI:</b> " + M(r"(\bar x_1-\bar x_2)\pm t_{\alpha/2}\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}") + " — same SE as the test, printed tα/2.",
+                 "<b>Interpret:</b> all positive → μ₁ &gt; μ₂ · all negative → μ₁ &lt; μ₂ · contains 0 → no significant difference."]))
+B.append(part("(a)", "point estimate", last(r"\bar x_1-\bar x_2=18.6-13.2=%s" % f"{d9:g}", f"{d9:g}")))
+B.append(part("(b)", "95% CI (tα/2 = 2.00)", D(r"SE=\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}=\sqrt{\frac{7.4^2}{35}+\frac{6.8^2}{30}}=\sqrt{\frac{54.76}{35}+\frac{46.24}{30}}") + D(r"=\sqrt{%s+%s}=\sqrt{%s}=%s" % (f4(s9a**2/n9a), f4(s9b**2/n9b), f4(v9), f4(se9r))) + D(r"E=2.00(%s)=%s" % (f4(se9r), f2(E9))) + last(r"%s\pm %s\ \Rightarrow\ (%s,\ %s)" % (f"{d9:g}", f2(E9), f2(lo9), f2(hi9)), f"({f2(lo9)}, {f2(hi9)})")))
+B.append(part("(c)", "interpret", say(f"We are 95% confident that the mean cholesterol reduction with Diet A exceeds that with Diet B by between {f2(lo9)} and {f2(hi9)} points. The interval is entirely positive, so Diet A produces a larger mean reduction.")))
+B.append(part("(d)", "if asked: TEST \"Diet A reduces more\" (right-tailed, hint tα = 1.67) or \"differ\" (±2.00)", last(r"t_0=\frac{\bar x_1-\bar x_2}{SE}=\frac{5.4}{%s}=%s;\ %s>1.67\ \text{and}\ >2.00" % (f4(se9r), f2(t9), f2(t9)), "reject H₀ either way") + say("There is sufficient evidence at α = 0.05 that Diet A lowers cholesterol more than Diet B on average.")))
+
+HTML = ("<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>STA2023 Final Exam Cheat Sheet — Chapters 7–10, every question solved</title>"
+ f"<link rel='stylesheet' href='{KATEX}/katex.min.css'><script src='{KATEX}/katex.min.js'></script><script src='{KATEX}/contrib/auto-render.min.js'></script>"
+ "<style>" + CSS.replace("__FS1__", str(FS1)).replace("__FS2__", str(FS2)) + "</style></head><body>"
+ '<div class="side pb"><h1>STA2023 FINAL — SIDE A — Q1 x̄ · Q2 p̂ · Q3 CI for p · Q4 CI for μ — the practice final solved, with the switched-up versions ' + LEG + '</h1>' + "\n".join(A) + '</div>'
+ '<div class="side s2"><h1>STA2023 FINAL — SIDE B — Q5 z-test p · Q6 t-test μ · Q7 two p\'s · Q8–Q9 two μ\'s · matched pairs ' + LEG + '</h1>' + "\n".join(B) + '</div>'
+ "<script>renderMathInElement(document.body,{delimiters:[{left:'\\\\[',right:'\\\\]',display:true},{left:'\\\\(',right:'\\\\)',display:false}],throwOnError:false});</script>"
+ + ("<script>var out=[];var cw=((8.5-0.34)*96-2*8)/3;document.querySelectorAll('.katex').forEach(function(e){var w=e.getBoundingClientRect().width;if(w>cw){out.push(Math.round(w)+'px > '+Math.round(cw)+' : '+e.textContent.slice(0,70));}});var pageH=(11-0.34)*96;document.querySelectorAll('.side').forEach(function(sd,i){var h1=sd.querySelector('h1');var hh=h1?h1.getBoundingClientRect().height:0;var cwpx=(8.5-0.34)*96;var colw=(cwpx-2*(6*96/72))/3;var cl=sd.cloneNode(true);cl.style.columnCount='1';cl.style.width=colw+'px';cl.style.position='absolute';cl.style.left='-99999px';cl.querySelector('h1').remove();document.body.appendChild(cl);var ch=(pageH-hh-4);var need=cl.getBoundingClientRect().height/ch;out.push('SIDE'+(i+1)+' needs '+need.toFixed(2)+' columns');var secs=cl.querySelectorAll('h2');secs.forEach(function(h,k){var hh2=h.getBoundingClientRect().top;var nxt=secs[k+1];var bot=nxt?nxt.getBoundingClientRect().top:cl.getBoundingClientRect().bottom;out.push('  '+h.textContent.slice(0,40)+' : '+((bot-hh2)/ch).toFixed(2));});cl.remove();});var p=document.createElement('pre');p.id='dbg';p.textContent=out.length?out.join('\\n'):'NO-OVERFLOW';document.body.appendChild(p);</script>" if os.environ.get('DEBUG') else "")
+ + "</body></html>")
+open(OUT, "w").write(HTML)
+print("written", OUT, len(HTML), "FS", FS1, FS2)

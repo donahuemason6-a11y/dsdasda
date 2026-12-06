@@ -1,0 +1,369 @@
+STA2023-0004               Practice Final Exam        19 November 2026
+
+
+
+• The Final Exam for STA 2023-0004 will be held in class from 1
+  PM to 3:50 PM on Tuesday, December 8, 2026.
+
+• The Attendance is required.
+
+• You must bring your physical UCF ID card. Your exam will
+  not be graded if you fail to present your physical UCF ID card.
+
+• Do not be late. Students who arrive more than 10 minutes late will
+  not be allowed to take the exam.
+
+• The exam will cover Chapters 7-10.
+
+• The exam is closed-book and closed-notes.
+
+• You may use a calculator and one double-page cheat sheet.
+
+• You are not allowed to use laptops, cellphones, tablets, or any other
+  electronic devices.
+
+• All cellphones must be turned off before the exam begins.
+
+• Show all necessary steps for full credit.
+
+• Write all work clearly. Answers without supporting steps may not
+  receive credit and Round all probabilities to four decimal places.
+
+• Write answers in the spaces provided. If you need additional space,
+  clearly label the continuation.
+
+• Total points: 100.
+
+
+
+
+                                Page 1 of 12
+STA2023-0004                Practice Final Exam            19 November 2026
+
+
+By signing below, I acknowledge that I have read and understood the instruc-
+tions above and agree to comply with the university’s policies on Academic
+Integrity for this exam.
+Academic Integrity Statement: “I acknowledge that I have fully complied or
+will comply with all aspects of the university’s policies on Academic Integrity
+and the exam instructions in submitting this exam.”
+
+Name & Signature:
+
+Student ID:
+
+
+
+
+                                 Page 2 of 12
+STA2023-0004               Practice Final Exam            19 November 2026
+
+
+Question 1 (6 points): Battery Life Study
+The charge life of a certain lithium-ion battery is approximately normally
+distributed with mean µ = 90 minutes and standard deviation σ = 35 min-
+utes.
+
+ (a) (2 pt) What is the probability that a randomly selected battery lasts
+     more than 100 minutes on a single charge? Is this result unusual?
+
+ (b) (2 pt) Describe the sampling distribution of the sample mean X̄ for
+     random samples of n = 10 batteries of this type.
+     Hint: Find mean and standard deviation (Standard Error) of X̄.
+
+ (c) (2 pt) What is the probability that a random sample of 10 such batteries
+     has a sample mean charge life greater than 100 minutes? Is this result
+     unusual?
+
+
+
+
+                                Page 3 of 12
+STA2023-0004              Practice Final Exam           19 November 2026
+
+
+Question 2 (4 points): Sleep Problem Study
+According to a recent national health survey, 25% of adults report having
+trouble falling asleep at least three nights per week.
+
+ (a) (2 pt) In a random sample of 200 adults, what is the probability that
+     fewer than 20% report having trouble falling asleep?
+
+ (b) (2pt) Suppose a random sample of 200 college students results in 62
+     reporting sleep problems. What might you conclude about this group
+     compared to the general adult population?
+
+    Hint: Use the sampling distribution of p̂ (the sample proportion). For
+large n, it is approximately normal with
+                                         √︃
+                                            p(1 − p)
+                       µp̂ = p and σp̂ =             .
+                                                n
+Convert proportions to z-scores using
+                                     p̂ − p
+                                z=          .
+                                        σp̂
+
+
+
+
+                               Page 4 of 12
+STA2023-0004               Practice Final Exam             19 November 2026
+
+
+Question 3                                                   [12 points]
+Flu Vaccination Study
+    A survey of 1,850 adults found that 512 of them received a flu vaccination
+in the past year.
+
+ (a) (1 pt) Find the point estimate of the population proportion of adults
+     who received a flu vaccination.
+
+
+
+ (b) (2 pts) Verify that the conditions for constructing a confidence interval
+     for a population proportion are satisfied.
+
+
+ (c) (4 pts) Construct a 95% confidence interval for this proportion.
+     (Use zα/2 = 1.96.)
+
+
+ (d) (2 pts) Interpret the confidence interval in context.
+
+
+
+ (e) (3 pts) Determine the sample size needed to estimate the proportion
+     with a margin of error of 3% at the 95% confidence level, using the
+     point estimate from part (a).
+
+
+
+
+                                Page 5 of 12
+STA2023-0004              Practice Final Exam            19 November 2026
+
+
+Question 4                                                    [8 points]
+Coffee Consumption Study
+   A random sample of n = 48 office employees was surveyed about how
+many cups of coffee they drink per day. The sample mean and sample stan-
+dard deviation were:
+
+                    x̄ = 2.85 cups,     s = 1.40 cups.
+
+ (a) (2 pts) State the assumptions/conditions required in order to con-
+     struct a confidence interval for the population mean in this setting.
+
+
+
+
+ (b) (4 pts) Construct a 95% confidence interval for the mean number
+     of cups of coffee consumed per day by all office employees.
+     Hint: For 95% confidence with df = 47, use tα/2 ≈ 2.01.
+
+
+
+ (c) (2 pts) Interpret your confidence interval in context.
+
+
+
+
+                               Page 6 of 12
+STA2023-0004                Practice Final Exam            19 November 2026
+
+
+Question 5                                                   [10 points]
+Flu Vaccination Rate Study
+    Nationally, the proportion of adults who receive a flu vaccine each year is
+p0 = 0.42. A public health researcher believes that the flu vaccination rate
+in their county is lower than the national rate.
+    A random sample of n = 300 adults from this county found that x = 108
+received a flu vaccine in the past year. Use α = 0.05.
+
+ (a) (2 pts) State the null and alternative hypotheses and identify the
+     type of test.
+
+
+ (b) (2 pts) Check the assumptions for a one-sample z-test for a population
+     proportion.
+
+
+
+ (c) (3 pts) Compute the test statistic z.
+
+
+ (d) (2 pts) Using the critical value approach, determine the rejection
+     region and whether to reject H0 .
+     Hint: You may use Zα = 1.645
+
+
+ (e) (1 pt) State your conclusion in context.
+
+
+
+
+                                 Page 7 of 12
+STA2023-0004                Practice Final Exam             19 November 2026
+
+
+Question 6                                                    [10 points]
+Daily Water Intake Study
+   Health guidelines recommend that adults drink at least 2.0 liters of water
+per day. A nutrition researcher wants to know whether adults, on average,
+drink less than this recommended amount.
+   A random sample of n = 64 adults produced:
+
+                     x̄ = 1.85 liters,   s = 0.55 liters.
+   Use significance level α = 0.05 and a one-sample t-test.
+
+ (a) (2 pts) State the null and alternative hypotheses.
+
+
+
+ (b) (2 pts) Verify the assumptions for a one-sample t-test.
+
+
+ (c) (3 pts) Compute the test statistic t.
+
+
+
+ (d) (2 pts) Using the critical value approach, determine whether to
+     reject H0 .
+     Hint: You may use tα ≈ −1.67
+
+
+ (e) (1 pt) State your conclusion in context.
+
+
+
+
+                                 Page 8 of 12
+STA2023-0004               Practice Final Exam           19 November 2026
+
+
+Question 7                                                  [8 points]
+Remote Work Preference Survey
+   A polling organization conducted two independent surveys to measure
+public support for working remotely at least three days per week.
+
+   • In 2021, 420 out of 600 adults surveyed supported remote work.
+
+   • In 2025, 495 out of 700 adults surveyed supported remote work.
+
+ (a) (2 pts) State the assumptions/conditions required to construct a
+     confidence interval for the difference between two population propor-
+     tions.
+
+
+(b) (4 pts) Construct a 90% confidence interval for the difference in the
+    population proportions, p2025 − p2021 .
+    Hint: For a 90% confidence interval, use zα/2 = 1.645.
+
+
+
+
+ (c) (2 pts) Interpret your confidence interval in the context of the study.
+
+
+
+
+                               Page 9 of 12
+STA2023-0004               Practice Final Exam            19 November 2026
+
+
+Question 8                                                 [10 points]
+Physical Therapy Recovery Study
+    A researcher compared the mean recovery times of patients receiving two
+different physical therapy programs after knee surgery. Recovery time was
+measured in days.
+    The sample statistics are shown below:
+
+                           Group   n   x̄   s
+                         Program A 16 28.4 5.6
+                         Program B 14 33.1 6.2
+   Assume that the two samples are independent and that the normality
+condition is satisfied for both groups.
+   At the α = 0.05 significance level, test the claim that the two physical
+therapy programs have different mean recovery times.
+
+ (a) (2 pts) State the null and alternative hypotheses.
+
+
+ (b) (3 pts) Calculate the test statistic using the independent two-sample
+     t-test.
+
+                                        x̄1 − x̄2
+                                   t = √︂ 2
+                                          s1    s2
+                                          n1
+                                             + n22
+
+
+
+
+ (c) (3 pts) Use the classical critical-value approach to make your de-
+     cision.
+     Use the following values:
+
+                             df ≈ 26,       tα/2 = 2.06
+
+     Therefore, the critical values are
+
+
+                                 Page 10 of 12
+STA2023-0004              Practice Final Exam              19 November 2026
+
+
+
+                        t = −2.06     and      t = 2.06.
+
+    Clearly identify the rejection region and determine whether the test
+    statistic falls in the rejection region.
+
+
+
+
+(d) (2 pts) State your conclusion in the context of the study.
+
+
+
+
+                              Page 11 of 12
+STA2023-0004                Practice Final Exam           19 November 2026
+
+
+Question 9                                                   [8 points]
+Cholesterol Reduction Study
+    A nutrition researcher compared the average reduction in cholesterol lev-
+els after two different diet programs. Participants were randomly assigned
+to one of the two diets for 12 weeks.
+    The sample statistics are shown below:
+
+                            Group n    x̄   s
+                            Diet A 35 18.6 7.4
+                            Diet B 30 13.2 6.8
+    Assume that the two samples are independent and that the populations
+are approximately normally distributed with no outliers.
+    Construct and interpret a 95% confidence interval for the difference
+between the two population means, µ1 − µ2 .
+    Use the following values:
+
+                          df ≈ 63,      tα/2 = 2.00.
+
+ (a) (2 pts) Calculate the point estimate x̄1 − x̄2 .
+
+
+
+ (b) (4 pts) Construct the 95% confidence interval for µ1 − µ2 .
+
+
+
+
+ (c) (2 pts) Interpret the confidence interval in the context of the study.
+
+
+
+
+                                Page 12 of 12
+

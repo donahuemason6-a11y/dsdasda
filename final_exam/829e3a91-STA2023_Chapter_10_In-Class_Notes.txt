@@ -1,0 +1,428 @@
+                STA2023 – Statistical Methods I
+               Instructor: Amir Alipour Yengejeh
+Chapter 10. Inference on Two Population Parameters
+Table of Contents
+  10.1 Inference About Two Population Proportions .................................................................... 2
+      Hypothesis Tests for the Difference Between Two Population Proportions.......................... 3
+      Confidence Interval for the Difference of Two Proportions .................................................. 6
+  10.2 Inference About Two Population Means: Dependent Samples .......................................... 8
+      Independent vs. Dependent Samples ..................................................................................... 8
+      Hypothesis Test About the Mean Difference of Matched-Pairs Data.................................. 10
+      Confidence Interval for the Population Mean Difference of Matched-Pairs Data .............. 12
+  10.3 Inference About Two Population Means: Independent Samples...................................... 14
+      Test Hypotheses About the Difference of Two Independent Population Means ................. 14
+      Confidence Interval for the Difference of Two Independent Population Means ................. 17
+  Course Summary ...................................................................................................................... 19
+
+
+Learning Objectives: By the end of the chapter, students should be able to:
+   • Explain the difference between independent and dependent sampling.
+   • Compare two proportions through confidence intervals and hypothesis testing.
+   • Compare the means of two dependent samples through confidence intervals
+      and hypothesis testing.
+   • Compare the means of two independent samples through confidence intervals
+      and hypothesis testing.
+
+
+
+
+                                                                  1
+10.1 Inference About Two Population Proportions
+  • In chapters 8 & 9, we covered confidence intervals and hypothesis testing for
+    a single proportion or a single mean. What happens if we want to compare a
+    two proportions or means to one another?
+        o For example, if we want to show that a vaccine is effective at reducing
+           the chances of getting an infection, we need to compare the percentage
+           of those with the vaccine getting an infection vs. the percentage of those
+           with the placebo getting an infection.
+        o What if we want to compare the average prices of products at two
+           stores? If we purchase 20 products both sold by Target and Walmart,
+           which one has the lower price, on average?
+  • Comparing Two Proportions
+        o When comparing a single proportion, we use that fact that if np(1-p) ≥
+           10, 𝑝̂ is normally distributed with mean 𝜇𝑝̂ = 𝑝 and standard deviation
+                     𝑝(1−𝑝)
+           𝜎𝑝̂ = √         .
+                       𝑛
+        o For two proportions, we have two groups that we label group 1 and
+          group 2. When comparing the two, we want to compare the difference
+          between them, or p1-p2. What is the sampling distribution of the sample
+          difference of proportions, 𝑝̂1 − 𝑝̂ 2 ?
+
+
+
+
+                                         2
+      Hypothesis Tests for the Difference Between Two Population Proportions
+      To test hypotheses regarding two population proportions, p1 and p2, use the steps that
+      follow, provided that:
+          • the samples are independently obtained using simple random sampling or
+             through a completely randomized experiment with two levels of treatment,
+          • 𝑛1 𝑝̂1 (1 − 𝑝̂1 ) ≥ 10 𝑎𝑛𝑑 𝑛2 𝑝̂ 2 (1 − 𝑝̂ 2 )
+          • 𝑛1 ≤ 0.05𝑁1 𝑎𝑛𝑑 𝑛2 ≤ 0.05𝑁2 (the sample size is no more than 5% of the
+             population size); this requirement ensures the independence necessary for a
+             binomial experiment.
+      Step 1: Null and alternative hypothesis
+       Two-Tailed Test              Left-Tailed                Right-Tailed
+
+
+
+      Step 2: Select a level of significance, α.
+      Step 3: Compute the test statistic:
+
+       Step 4:
+Classical Approach                                     P-Value Approach
+
+
+
+
+                                                       In Excel:
+                                                       Two-Tailed: =2*(1 – NORM.DIST(|z0|, 0, 1,
+                                                       TRUE)
+                                                       Left-Tailed: =NORM.DIST(z0, 0, 1, TRUE)
+In Excel:
+                                                       Right-Tailed: =1-NORM.DIST(z0, 0, 1, TRUE)
+Two-Tailed: =NORM.INV(1 – α/2, 0, 1)
+Left-Tailed: =NORM.INV(α, 0, 1)
+Right-Tailed: =NORM.INV(1 – α, 0, 1)
+       Step 5: State conclusion.
+                                                   3
+Example 1: In clinical trials of Nasonex, 3774 adult and adolescent allergy patients
+(patients 12 years and older) were randomly divided into two groups. The patients
+in group 1 (experimental group) received 200 µg of Nasonex, whereas the patients
+in group 2 (control group) received a placebo. Of the 2103 patients in the
+experimental group, 547 reported headaches as a side effect. Of the 1671 patients in
+the control group, 368 reported headaches as a side effect. It is known that more than
+10 million Americans who are 12 years and older are allergy sufferers. Is there
+evidence to conclude that the proportion of Nasonex users who experienced
+headaches as a side effect is greater than the proportion in the control group at the
+α=0.05 level of significance? Are these results practically significant?
+
+
+
+
+                                          4
+Example 1 (continued):
+
+
+
+
+                         5
+Confidence Interval for the Difference of Two Proportions
+To construct a (1 – α)*100% confidence interval for the difference between two
+population proportions from independent samples, the following requirements
+must be satisfied:
+    3. The samples are obtained independently, using simple random sampling or
+from a randomized experiment.
+2. 𝑛1 𝑝̂1 (1 − 𝑝̂1 ) ≥ 10 𝑎𝑛𝑑 𝑛2 𝑝̂ 2 (1 − 𝑝̂ 2 )
+3. n1 ≤ 0.05N1 and n2 ≤ 0.05N2 (each sample size is no more than 5% of
+the population size); this ensures the independence necessary for a binomial
+experiment.
+
+Provided that these requirements are met, a (1 – α)*100% confidence interval for
+𝑝1 − 𝑝2 is given by:
+
+
+
+
+                                        6
+Example 2: The Gallup organization surveyed 1100 adult Americans on May 6–9,
+2002, and conducted an independent survey of 1007 adult Americans on May 2–22,
+2022. In both surveys they asked the following: “Right now, do you think the state
+of moral values in the country as a whole is getting better or getting worse?” On May
+2–22, 2022, 784 of the 1007 surveyed responded that the state of moral values is
+getting worse; on May 6–9, 2002, 737 of the 1100 surveyed responded that the state
+of moral values is getting worse. Construct and interpret a 90% confidence interval
+for the difference between the two population proportions, 𝑝̂ 2022 − 𝑝̂ 2002 .
+
+
+
+
+                                         7
+10.2 Inference About Two Population Means: Dependent Samples
+Independent vs. Dependent Samples
+   • When comparing 2 groups, it’s important to note whether or not a sample is
+     independent or dependent.
+   • Definition: A sampling method is independent when
+
+
+
+
+      A sampling method is dependent when
+
+
+      Dependent samples are often referred to as matched-pairs samples. It is
+      possible for an individual to be matched against themselves.
+
+Example 3: Decide whether the sampling method is independent or dependent.
+Then determine whether the response variable is qualitative or quantitative.
+
+   (a) Joliet Junior College decided to implement a course redesign of its
+       developmental mathematics program. Students either enrolled in a traditional
+       lecture format course or a lab-based format in which lectures and homework
+       are done using video and the course management system MyLab Math. There
+       were 1200 students enrolled in the traditional lecture format and 300 enrolled
+       in the lab-based format. Once the course ended, the researchers determined
+       whether the student passed the course (with an A, B, or C), or not. The goal
+       of the study was to determine whether the proportion of students who passed
+       the lab-based format exceeded that of the lecture format.
+
+
+
+
+                                         8
+(b) Are products purchased on Amazon less expensive than those purchased
+    online from Walmart at walmart.com? To answer this question, researchers
+    randomly identified 20 products sold at both online stores and determined the
+    selling price at each to determine if there was a significant difference in the
+    price of the goods.
+
+
+
+
+(c) A researcher wishes to determine the effects of alcohol on people’s reaction
+    time to a stimulus. They randomly divide 100 people aged 21 or older into
+    two groups. Group 1 is asked to drink 3 ounces of alcohol, while group 2
+    drinks a placebo. Both drinks taste the same, so the individuals in the study
+    do not know which group they belong to. Thirty minutes after consuming the
+    drink, the subjects in each group perform a series of tests meant to measure
+    reaction time.
+
+
+
+
+• In this course, we will cover dependent vs. independent sample tests for a
+  mean. There are methods to analyze dependent samples for proportions, but
+  those methods are quite advanced.
+• First, we will cover matched-pairs designs. When we compare dependent
+  samples, we don’t compare the means of each group. Instead, we subtract each
+  individual value, then perform hypothesis testing on that difference.
+• Example 4: Suppose we are testing a new weight loss drug. A before and after
+  weight is recorded for each patient.
+   Subject             Before Weight    After Weight          Difference
+   Subject 1           225              215
+   Subject 2           200              195
+   Subject 3           175              170
+   Subject 4           200              185
+   Subject 5           225              200
+   Average             200              193
+
+
+                                       9
+      Hypothesis Test About the Mean Difference of Matched-Pairs Data
+      To test hypotheses regarding the mean difference of data obtained from a dependent
+      sample (matched-pairs data), use the following steps, provided that:
+      • the sample is obtained by simple random sampling or the data result from a
+      matched-pairs design experiment.
+      • the sample data are dependent (matched pairs).
+      • the differences are normally distributed with no outliers or n ≥ 30.
+      • the differences are independent. That is, the sample size is no more than 5% of the
+      population size
+      Step 1: Null and alternative hypothesis
+       Two-Tailed Test             Left-Tailed                  Right-Tailed
+
+
+
+      Step 2: Select a level of significance, α.
+      Step 3: Compute the test statistic:
+
+       Step 4:
+Classical Approach                                  P-Value Approach
+
+
+
+
+                                                    In Excel:
+                                                    Two-Tailed: =2*(1 - T.DIST(|t0|, df, TRUE)
+                                                    Left-Tailed: =T.DIST(t0, df, TRUE)
+                                                    Right-Tailed: =1-T.DIST(t0, df, TRUE)
+In Excel:
+Two-Tailed: =T.INV(1 - α/2, df)
+Left-Tailed: =T.INV(α, df)
+Right-Tailed: =T.INV(1 – α, df)
+       Step 5: State conclusion.
+                                                   10
+Example 5: Professor Andy Neill measured the time (in seconds) required to catch
+a falling meter stick for 12 randomly selected students’ dominant hand and
+nondominant hand. Professor Neill wants to know if the reaction time in an
+individual’s dominant hand is less than the reaction time in their nondominant hand.
+A coin flip is used to determine whether reaction time is measured using the
+dominant or nondominant hand first. Conduct the test at the α = 0.05 level of
+significance. The data obtained are presented in Table 1.
+ Student Dominant Hand, Xi           Nondominant Hand, Yi         Difference, di
+ 1          0.177                    0.179
+ 2          0.210                    0.202
+ 3          0.186                    0.208
+ 4          0.189                    0.184
+ 5          0.198                    0.215
+ 6          0.194                    0.193
+ 7          0.160                    0.194
+ 8          0.163                    0.160
+ 9          0.156                    0.209
+ 10         0.152                    0.164
+ 11         0.190                    0.210
+ 12         0.172                    0.197
+
+
+
+
+                                        11
+Example 5 (cont.)
+
+
+
+
+Confidence Interval for the Population Mean Difference of Matched-Pairs
+Data
+  • For a confidence interval, remember that all confidence intervals fall into
+    this form:
+                       Point estimate ± Margin of Error
+  • A (1 – α)*100% confidence interval for μd is given by:
+
+
+
+
+                                       12
+Example 6: Using the data from example 4, construct a 95% confidence interval
+estimate of the mean difference. Recall that 𝑑̅ = −0.0132 and 𝑠𝑑 = 0.0164.
+
+
+
+
+                                      13
+10.3 Inference About Two Population Means: Independent Samples
+   • Now, we require our samples to be independent. This means that the subjects
+     in sample 1 are in no way paired with the subjects in sample 2.
+         o Often times, we require this as an assumption. For example, in medical
+           studies, we often require that you are completely independent from all
+           other subjects in a trial. This includes not being related to anyone else
+           in the trial and not living with anyone else in the clinical trial.
+   • What happens if we want to show that one mean is greater than another?
+
+
+
+
+   • To compare the difference between two means, we need to know the
+     distribution of the difference between the sample means, or 𝑥̅1 − 𝑥̅2 .
+        o It turns out that each sample mean follows a t-distribution, and when
+            you subtract the two means, that difference still follows a t-distribution.
+Test Hypotheses About the Difference of Two Independent Population Means
+To test hypotheses regarding two population means, µ1 and µ2 with unknown
+population standard deviations, use the following steps, provided that:
+• the samples are obtained using simple random sampling, or through a
+completely randomized experiment with two levels of treatment.
+• the samples are independent.
+• the populations from which the samples are drawn are normally distributed or
+the sample sizes are large (𝑛1 ≥ 30 𝑎𝑛𝑑 𝑛2 ≥ 30).
+• for each sample, the sample size is no more than 5% of the population size (𝑛1 ≤
+0.05𝑁1 𝑎𝑛𝑑 𝑛2 ≤ 0.05𝑁2 )
+
+
+
+
+                                          14
+       Step 1: Null and alternative hypothesis
+        Two-Tailed Test              Left-Tailed                   Right-Tailed
+
+
+
+
+       Step 2: Select a level of significance, α.
+       Step 3: Compute the test statistic:
+
+
+       Step 4:
+Classical Approach                                   P-Value Approach
+
+
+
+
+                                                     In Excel:
+                                                     Two-Tailed: =2*(1 - T.DIST(|t0|, df, TRUE)
+                                                     Left-Tailed: =T.DIST(t0, df, TRUE)
+                                                     Right-Tailed: =1-T.DIST(t0, df, TRUE)
+In Excel:
+Two-Tailed: =T.INV(1 - α/2, df)
+Left-Tailed: =T.INV(α, df)
+Right-Tailed: =T.INV(1 – α, df)
+       Step 5: State conclusion.
+       *Note: While we will use the smaller of 𝑛1 − 1 𝑎𝑛𝑑 𝑛2 − 1 for degrees of
+       freedom, technically a more accurate formula is the following (it’s gross):
+
+
+
+
+                               (If you use technology, it will use this and may result in
+                               decimal degrees of freedom – see example 4 output)
+
+                                                    15
+Example 7: In the Spacelab Life Sciences 2 payload, 14 male rats were sent to space.
+Upon their return, the red blood cell mass (in milliliters) of the rats was determined.
+A control group of 14 male rats was held under the same conditions (except for space
+flight) as the space rats, and their red blood cell mass was also determined when the
+space rats returned. The project resulted in the data listed in Table 3. Does the
+evidence suggest that the flight animals have a different red blood cell mass from
+the control animals at the α=0.05 level of significance?
+
+
+
+
+              (𝑥̅1 = 7.881, 𝑠1 = 1.017;        𝑥̅2 = 8.430, 𝑠2 = 1.005
+
+
+
+
+                                          16
+(Example 7 continued)
+
+
+
+
+Confidence Interval for the Difference of Two Independent Population Means
+  • A (1 – α)*100% confidence interval for μ1 – μ2 is given by:
+
+
+
+
+                                      17
+Example 8: Recently, a device called low-level laser therapy has evolved as a
+potential solution to hair loss. A randomized, placebo-controlled experiment was
+conducted in which 65 females were randomly assigned to one of two treatment
+groups. The 43 subjects in Group 1 were exposed to a 9-beam lasercomb treatment,
+while the 22 subjects in Group 2 received a placebo treatment for a total of 16 weeks.
+The response variable in the study was hair density (measured in hair count per
+square centimeter). For the subjects in Group 1, the mean change in hair density was
+20.2 with a standard deviation of 11.2. For the subjects in Group 2, the mean change
+in hair density was 2.8 with a standard deviation of 16.5.
+Estimate the mean difference in hair density between Group 1 and Group 2 by
+constructing a 95% confidence interval. Note: Analysis of the sample data suggest
+the sample data come from populations that are approximately normally distributed
+with no outliers.
+
+
+
+
+                                         18
+Course Summary
+  • Congratulations! You survived STA 2023! Well, there's still the final
+    exam. You can find the instructions in the Final Practice Exam. Before we
+    wrap up the course, I'd like to leave you with a few pointers if you plan to
+    take STA 4163 – Statistical Methods II.
+  • STA4163 – Statistical Methods II
+       o This course covers the following topics:
+             ▪ Hypothesis Tests & Confidence Intervals for Standard
+                Deviation/Variance
+             ▪ Hypothesis Tests for Comparing 3+ Means
+             ▪ Nonparametric Hypothesis Tests
+             ▪ Hypothesis Tests for Categorical Data
+             ▪ Hypothesis Tests for Simple Linear Regression
+             ▪ Multiple Linear Regression
+       o You should be familiar with the following topics going into STA4163:
+             ▪ Hypothesis Testing (the procedure in general)
+             ▪ Simple Linear Regression
+
+
+
+
+                                      19
+

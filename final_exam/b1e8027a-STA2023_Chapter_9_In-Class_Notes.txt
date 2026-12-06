@@ -1,0 +1,474 @@
+               STA2023 – Statistical Methods I
+              Instructor: Amir Alipour Yengejeh
+Chapter 9. Hypothesis Tests Regarding a Parameter
+Table of Contents
+  9.1 The Language of Hypothesis Testing...............................................................2
+     Determine the Null and Alternative Hypothesis ................................................3
+     Potential Outcomes of a Hypothesis Test ..........................................................8
+     State Conclusions to Hypothesis Tests ..............................................................8
+  9.2 Hypothesis Tests for a Population Proportion .................................................9
+     Procedure for a Hypothesis Test for a Proportion...........................................10
+     Relationship Between Confidence Intervals and Hypothesis Testing .............16
+  9.3 Hypothesis Tests for a Population Mean .......................................................17
+     Formal Procedure for a Hypothesis Test for a Mean .......................................17
+     Cautions with P-Values ....................................................................................22
+
+
+
+Learning Objectives: By the end of the chapter, students should be able to:
+   • Explain the difference between a null and alternative hypothesis.
+   • Conduct a hypothesis test to test a proportion.
+   • Conduct a hypothesis test to test a mean.
+   • Explain the difference between a Type I and a Type II error.
+
+
+
+
+                                                       1
+9.1 The Language of Hypothesis Testing
+  • Sometimes, we want to formally test a claim, such as:
+        o “Is the proportion of voters who support a certain candidate above
+           50%?”
+        o “Is the average amount of rain for a certain month lower than 10
+           inches?”
+  • To test these claims, we must start speaking in the language of hypothesis
+    tests.
+
+
+
+
+                                       2
+Determine the Null and Alternative Hypothesis
+  • When we say the term “hypothesis” in statistics, we mean a very specific
+    thing. In other courses (such as a science course) a hypothesis is typically
+    what you think is going to happen.
+  • In statistics, we mean something very specific:
+  Definition: A hypothesis
+
+
+
+
+  • This leads us to the hypothesis testing procedure. A hypothesis test is a
+    procedure, based on sample evidence and probability, used to test statements
+    regarding a characteristic of one or more populations.
+       o (A) According to a Gallup poll conducted in 2022, 85% of Americans
+           felt satisfied with the way things were going in their personal lives. A
+           researcher wonders if the percentage of satisfied Americans is
+           different today (a statement regarding a population proportion).
+       o (B) The packaging on a light bulb states that the bulb will last 500
+           hours under normal use. A consumer advocate would like to know if
+           the mean lifetime of a bulb is less than 500 hours (a statement
+           regarding the population mean)
+
+  • Hypothesis testing is based on two types of hypotheses:
+      o The null hypothesis (H0) is
+
+
+        o The alternative hypothesis (H1 or Ha) is
+
+
+
+
+                                        3
+• Tests can be split into 3 categories:
+     o Two-tailed tests (not equals to):
+
+
+
+
+      o Left-tailed tests (less than):
+
+
+
+
+      o Right-tailed tests (greater than):
+
+
+
+
+   • We will do some examples below showcasing the hypotheses.
+
+
+
+
+                                         4
+Example 1: Determine the null and alternative hypotheses. State whether the test
+is two-tailed, left-tailed, or right-tailed.
+(a) The Medco pharmaceutical company has just developed a new antibiotic for
+children. Of children taking competing antibiotics, 2% experience headaches as a
+side effect. A researcher for the Food and Drug Administration (FDA) wishes to
+know if the percentage of children taking the new antibiotic who experience
+headaches as a side effect is different from 2%.
+
+
+
+
+(b) A placement exam is structured so the mean time to complete the exam is
+60 minutes. A community college administrator is concerned that the exam takes
+longer than 60 minutes.
+
+
+
+
+(c) Orlando typically gets around an average of 8 inches of rain in the month of
+June. A researcher wants to determine if this year is less rainy than usual.
+
+
+
+
+                                         5
+Potential Outcomes of a Hypothesis Test
+      • We use sample data to decide whether or not to reject the statement in the
+        null hypothesis. Our decision is based on probability, so there are chances
+        we are incorrect! However, we have tools to manage incorrect
+        conclusions.
+      • When we conduct a test, we can have two results:
+            o We reject the null hypothesis (and assume the alternative
+                hypothesis is true)
+            o We fail to reject the null hypothesis (and say there is not enough
+                evidence to assume the alternative hypothesis is true).
+      • Note: We NEVER accept the null hypothesis. We can either reject it, or
+        fail to reject it (which is different than accepting).
+      • Ideally, if we reject the null hypothesis, it is wrong and it fail to reject, it
+        is true, but that won’t always be the case.
+
+
+
+                       Truth
+                                                               Null hypothesis is false
+                                Null hypothesis is true.      (alternative hypothesis is
+                                                                         true).
+Decision
+
+
+  We fail to reject the null
+        hypothesis.
+
+
+
+
+     We reject the null
+       hypothesis.
+
+
+
+
+                                          6
+Example 2: In a court trial, defendants are assumed to be innocent unless proven
+guilty. Because we are seeking evidence for guilt, it becomes the alternative
+hypothesis. Innocence is assumed, so it is the null hypothesis.
+                          𝐻0 : The defendant is innocent.
+                            𝐻𝑎 : The defendant is guilty.
+What would be the correct decisions, a type I error, and a type II error?
+
+
+
+
+   • We have two errors we can make, but what are the chances we can make
+     them?
+   • We use the following notation:
+
+
+
+
+   • The level of significance, α, is the probability of making a Type I error.
+       o We typically set the level of significance at the start of a study. The
+           most common value is 0.05 (in fact this value is so common, we often
+           assume that it is 0.05 unless otherwise stated). Other common values
+           include 0.01 and 0.10.
+
+
+
+
+                                        7
+State Conclusions to Hypothesis Tests
+  • We can make two potential decisions:
+      o We can reject the null hypothesis and therefore conclude that the
+         alternative hypothesis is true.
+      o We can fail to reject the null hypothesis and therefore conclude that
+         there’s not enough evidence to conclude that the alternative
+         hypothesis is true.
+  • Comparing this to the court example, we can either:
+      o
+
+        o
+
+
+
+
+                                        8
+9.2 Hypothesis Tests for a Population Proportion
+
+  • In hypothesis testing, we want to test some sort of claim. How do we do
+    this?
+  • For example, if a politician hires a polling firm. The politician hires a polling
+    firm to obtain a random sample of 1000 registered voters in their district and
+    finds that 534 are in favor of the policy, so 𝑝̂ = 0.534.
+        o Does this result suggest that among all registered voters more than
+           50% favor the policy?
+        o Or is it possible that the true proportion is 50% (or potentially lower)
+           and we just happened to survey a majority in favor of the policy.
+        o In other words, would it be unusual to obtain a sample proportion
+           of 0.524 or higher from a population whose proportion is 0.5?
+           Statistically, how do we state this conclusion?
+  • Definition: Statistical Significance*
+
+
+
+
+  • How do we detect statistical significance? There are two primary methods:
+      o Classical Approach (Count the number of standard deviations away
+         the sample proportion is above/below the assumed population
+         proportion.
+      o P-Value Approach (What is the probability of getting our result or
+         more extreme, assuming the null hypothesis is true).
+  *Note: There has been lots of debate among statistical educators about phrasing out this phrase and replacing it
+  with “statistically discernable.” Just because your results are statistically significant does NOT mean that they
+  are useful: it just means that a difference is detectable.
+
+                                                        9
+           Procedure for a Hypothesis Test for a Proportion
+             • Step 1: Determine the null and alternative hypotheses:
+            Two-Tailed Test         Left-Tailed                 Right-Tailed
+
+
+
+
+             • Step 2: Select a level of significance, α, depending on the seriousness of
+                 making a Type I error (typically 0.05, but will be stated in the problem)
+           Continue to steps 3-5 provided that:
+                    o The sample comes from a simple random sample or the data is from a
+                        randomized experiment.
+                    o np0(1-p0) ≥ 10
+                    o The sample values are independent of each other (n ≤ 0.05N)
+             • Step 3: Compute the test statistic:
+
+
+
+Step 4: Classical Approach                                Step 4: P-Value Approach
+Use either Table V or Excel to determine the              Use either Table V or Excel to determine the p-
+critical value.                                           value.
+
+
+
+
+Two-tailed: =                                             Two-tailed: =2*(1-NORM.DIST(|z0|, 0, 1,TRUE))
+
+Left-tailed: =                                            Left-tailed: =NORM.DIST(z0, 0, 1,TRUE)
+
+Right-tailed: =                                           Right-tailed: =1-NORM.DIST(z0, 0, 1, TRUE)
+   o If the test statistic is in the rejection region,
+      we reject the null hypothesis.                          o If p-value < α, we reject the null hypothesis.
+
+
+
+                                                         10
+Step 5: State the conclusion.
+   o We either reject the null hypothesis.
+   o Or we can fail to reject the null hypothesis and have no evidence for the
+      alternative hypothesis.
+
+
+
+
+   • P-Value Approach: If the probability of getting a sample statistic as
+     extreme or more extreme than the one obtained is small under the
+     assumption the statement in the null hypothesis is true, reject the statement
+     in the null hypothesis.
+
+
+
+
+                                        11
+Example 3: Humira is a medication used to treat rheumatoid arthritis (RA). In
+clinical trials of Humira, 705 subjects diagnosed with RA were administered 40 mg
+of Humira every other week. Of the 705 subjects, 66 reported nausea as a side
+effect. It is known that the proportion of RA subjects in similar studies receiving a
+placebo who report nausea as a side effect is 0.08. Does the sample evidence
+represent significant evidence that a higher proportion of subjects receiving
+Humira experience nausea as a side effect than those taking a placebo? Use the
+α=0.05 level of significance. Source: rxabbvie.com
+
+
+
+
+                                         12
+Example 3-continued:
+
+
+
+
+                       13
+Example 4: Currently, 53% of Americans believe that gun laws should be stricter.
+The Pew Research Center surveyed 780 randomly selected Americans with at least
+a Bachelor’s degree and found that 457 believed that gun laws should be stricter.
+Does this result suggest that the proportion of Americans with at least a Bachelor’s
+degree is different from the proportion of the general American population when it
+comes to beliefs about stricter gun laws? Use the α=0.1 level of significance.
+
+
+
+
+                                         14
+Example 4-continued:
+
+
+
+
+                       15
+Relationship Between Confidence Intervals and Hypothesis Testing
+   • Recall that the level of confidence, (1-α)*100%, in a confidence interval
+     represents the percentage of intervals that will contain the unknown
+     parameter if repeated samples are obtained.
+   • This means that if we are testing:
+
+
+
+
+Example 5: Recall the study about teenagers texting in driving. A 2009 study by
+Princeton Survey Research Associates International found that 34% of teenagers
+text while driving. Does a recent survey conducted by Consumer Reports , which
+found that 353 of 1200 randomly selected teens had texted while driving, suggest
+that the proportion of teens who text while driving has changed since 2009? Recall
+that we constructed the 95% confidence interval (.268, .320).
+
+
+
+
+                                        16
+9.3 Hypothesis Tests for a Population Mean
+  • We know that the distribution of the mean is approximately normal when the
+    sample is drawn from a normal distribution or when the sample size is large
+    (due to Central Limit Theorem).
+  • However, when we don’t know the population standard deviation, we need
+    to use the t-distribution instead of the normal distribution. This leads us to
+                     (𝑥̅ −𝜇)
+     know that 𝑡 =      𝑠      follows a t-distribution with n-1 degrees of freedom.
+                       √𝑛
+
+
+Formal Procedure for a Hypothesis Test for a Mean
+ • We must assume the following conditions to be true.
+       o The sample comes from a simple random sample or randomized
+           experiment.
+       o The sample has no outliers and is drawn from a normally distributed
+           population OR the sample size is large (n ≥ 30).
+       o The sample values are independent of each other (n ≤ 0.05N)
+ • Step 1: Determine the null and alternative hypotheses:
+Two-Tailed Test            Left-Tailed                   Right-Tailed
+
+
+
+
+  • Step 2: Select a level of significance, α, depending on the seriousness of
+    making a Type I error (typically 0.05, but will be stated in the problem)
+  • Step 3: Compute the test statistic:
+
+
+
+
+                                            17
+Step 4: Classical Approach                      Step 4: P-Value Approach
+Use either Table V or Excel to determine the    Use either Table V or Excel to determine the p-
+critical value.                                 value.
+
+
+
+
+Two-tailed: =                                   Two-tailed: =2*T.DIST(|t0|, df,TRUE)
+
+Left-tailed: =                                  Left-tailed: =T.DIST(t0, df,TRUE)
+
+Right-tailed: =                                 Right-tailed: =1-T.DIST(t0, df, TRUE)
+
+   o If the test statistic is in the rejection       o If p-value < α, we reject the null
+     region, we reject the null hypothesis.            hypothesis.
+       • Step 5: State the conclusion.
+              o We can either reject the null hypothesis and accept the alternative
+                  hypothesis,
+              o Or fail to reject the null hypothesis and not have enough evidence to
+                  accept the alternative hypothesis.
+
+
+
+
+                                               18
+Example 6: The mean monthly student debt payment for individuals with a
+Bachelor’s degree in the United States is $242.64 (Source: National Center for
+Education Statistics). In a random sample of 70 individuals with a Bachelor’s
+degree from Wyoming, the mean monthly debt payment is $176.46 with a standard
+deviation of $163.56 (based on data obtained from Truebill and the National Center
+for Education Statistics). Do the sample data suggest that the mean monthly debt
+payment in Wyoming is less than that in the United States? Use the α=0.05 level of
+significance.
+
+
+
+
+                                       19
+Example 7: The “fun size” of a Snickers bar is supposed to weigh 20 grams.
+Because the penalty for selling candy bars under their advertised weight is severe,
+the manufacturer calibrates the machine so the mean weight is 20.1 grams. The
+quality-control engineer at M&M–Mars, the Snickers manufacturer, is concerned
+about the calibration. They obtain a random sample of 11 candy bars, weigh them,
+and obtain the data shown in the table below. Should the machine be shut down
+and calibrated? Because shutting down the plant is very expensive, the engineer
+decides to conduct the test at the α=0.01 level of significance.
+
+
+
+
+                                                        𝑥̅ = 20.301, 𝑠 = 0.64
+
+
+
+
+                                        20
+Example 7-continued:
+
+
+
+
+                       21
+Cautions with P-Values
+   • When a test is “statistically significant,” it often sounds like an important
+     thing. However, the phrase only means that a difference is detectable.
+        o For example, if a drug shows a statistically significant drop in the
+            average weight after 3 months, that sounds great!
+        o However, what if you were told the average weight loss was 1 pound,
+            that suddenly doesn’t sound as good.
+   • Definition: Practical significance refers to
+
+
+
+
+Example 8: According to the American Community Survey, the mean travel time
+to work in Collin County, Texas, is 29.3 minutes. The Department of
+Transportation reprogrammed all the traffic lights in Collin County in an attempt to
+reduce travel time. To determine if there is evidence that travel time has decreased
+as a result of the reprogramming, the Department of Transportation obtains a
+random sample of 2500 commuters, records their travel time to work, and finds a
+sample mean of 29.0 minutes with a standard deviation of 8.5 minutes. Does this
+result suggest that travel time has decreased at the α=0.05 level of significance?
+
+
+
+
+                                        22
+(Example 10 continued)
+
+
+
+
+  • The reason that the results above are significant is the sample size – they
+    sampled 2500 communters!
+  • This moral of the story is this:
+       o Large sample sizes can lead to results that are statistically significant,
+          while the difference between the statistic and parameter in the null
+          hypothesis is not enough to be considered practically significant.
+
+
+
+
+                                        23
+
