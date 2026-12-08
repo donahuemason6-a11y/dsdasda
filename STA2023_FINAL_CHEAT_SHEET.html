@@ -1,39 +1,39 @@
 <!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>STA2023 Final Exam Cheat Sheet — Chapters 7–10, every question solved</title><link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css'><script src='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js'></script><script src='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js'></script><style>
-@page { size: letter; margin: 0.17in; }
+@page { size: letter; margin: 0.2in; }
 * { box-sizing: border-box; }
 :root { --accent:#cc0000; --muted:#666; --ex:#0033cc; }
 body { margin:0; font-family: Helvetica, Arial, "Liberation Sans", sans-serif; font-size: 5.5pt; line-height: 1.0; color:#000; background:#fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.side { column-count: 3; column-gap: 5pt; column-rule: 0.5pt solid #999; column-fill: auto; }
+.side { column-count: 3; column-gap: 4pt; column-rule: 0.5pt solid #999; column-fill: auto; }
 .s2 { font-size: 5.2pt; }
 .pb { break-after: page; page-break-after: always; }
-h1 { column-span: all; font-size: 1.25em; margin: 0 0 1.5pt 0; padding-bottom: 1pt; border-bottom: 1.2pt solid #000; }
+h1 { column-span: all; font-size: 1.1em; margin: 0 0 1pt 0; padding-bottom: 0.8pt; border-bottom: 1.2pt solid #000; }
 h1 .legend { font-size: 0.6em; font-weight: normal; float: right; margin-top: 2.5pt; }
-h2 { font-size: 1.18em; margin: 2pt 0 0.8pt 0; padding: 1pt 3pt; background:#000; color:#fff; break-after: avoid; }
+h2 { font-size: 1.18em; margin: 1.6pt 0 0.6pt 0; padding: 0.8pt 3pt; background:#000; color:#fff; break-after: avoid; }
 ol { margin: 0 0 1pt 0; padding-left: 10pt; } ol li { margin: 0 0 0.4pt 0; }
 ul { margin: 0 0 2pt 0; padding-left: 9pt; } li { margin: 0 0 0.6pt 0; }
 p { margin: 0 0 2pt 0; }
 .q { color:#007a1f; font-weight: bold; } .f { color:#cc0000; font-weight: bold; } .d { color:#0033cc; }
-.box { border: 0.9pt solid #cc0000; color:#cc0000; padding: 1.5pt 3pt; margin: 1pt 0 1.5pt 0; font-weight: bold; break-inside: avoid; }
+.box { border: 0.9pt solid #cc0000; color:#cc0000; padding: 1pt 3pt; margin: 0.8pt 0 1pt 0; font-weight: bold; break-inside: avoid; }
 .rec { border: 0.9pt solid #cc0000; padding: 0.8pt 2.5pt; margin: 1.2pt 0 2pt 0; break-inside: avoid; } .rec > b { color:#cc0000; } .rec li b { color:#cc0000; }
-.qb { border-left: 2.2pt solid #007a1f; padding: 0.5pt 0 0.5pt 3.5pt; margin: 1pt 0 1pt 0; }
-.part { margin: 0 0 0.6pt 0; break-inside: avoid; } .part .lab { font-weight: bold; }
+.qb { border-left: 2.2pt solid #007a1f; padding: 0.3pt 0 0.3pt 3.5pt; margin: 0.8pt 0 0.8pt 0; }
+.part { margin: 0 0 0.5pt 0; break-inside: avoid; } .part .lab { font-weight: bold; }
 .part { break-inside: auto; } .part > .q, .part > .lab { break-after: avoid; } .dm, .say, .w, .watch { break-inside: avoid; }
 .w { color:#0033cc; } .w b { color:#0033cc; }
 .say { color:#007a1f; margin: 0.3pt 0 0 0; } .say b { color:#007a1f; }
-.spot { color:#0033cc; border-left: 2pt solid #0033cc; padding: 0.3pt 0 0.3pt 3pt; margin: 0.6pt 0 1pt 0; font-weight: bold; }
+.spot { color:#0033cc; border-left: 2pt solid #0033cc; padding: 0.2pt 0 0.2pt 3pt; margin: 0.5pt 0 0.8pt 0; font-weight: bold; }
 .ans { color:#cc0000; font-weight: bold; border: 0.8pt solid #cc0000; padding: 0 2pt; display:inline-block; margin-left: 3pt; }
 .watch { color:#cc0000; }
 .dm { margin: 0 0 0 5pt; }
-.qrow { display:flex; gap: 4pt; align-items: flex-start; } .qrow .qb { flex:1; } table.dt { width: 37%; flex: none; margin: 1pt 0 1pt 0; font-size: 1em; } table.dt th, table.dt td { border: 0.5pt solid #000; padding: 0.4pt 2pt; } table.dt th { background:#eee; }
-.hy { border: 0.9pt solid #0033cc; color:#0033cc; padding: 1.5pt 3pt; margin: 1pt 0 1pt 0; break-inside: avoid; } .hy b { color:#0033cc; }
+.qrow { display:flex; gap: 4pt; align-items: flex-start; } .qrow .qb { flex:1; } table.dt { width: 37%; flex: none; margin: 0.5pt 0 0.5pt 0; font-size: 1em; } table.dt th, table.dt td { border: 0.5pt solid #000; padding: 0.4pt 2pt; } table.dt th { background:#eee; }
+.hy { border: 0.9pt solid #0033cc; color:#0033cc; padding: 1pt 3pt; margin: 0.8pt 0 0.8pt 0; break-inside: avoid; } .hy b { color:#0033cc; }
 table.hy2 { margin: 0 0 2pt 0; font-size: 1em; } table.hy2 th, table.hy2 td { border: 0.5pt solid #0033cc; padding: 0.3pt 1.5pt; color:#0033cc; } table.hy2 th { background:#e8eeff; }
 .katex { font-size: 0.91em; white-space: nowrap; }
-table { border-collapse: collapse; width:100%; margin: 1.5pt 0 2pt 0; font-size: 0.95em; break-inside: avoid; }
+table { border-collapse: collapse; width:100%; margin: 1pt 0 1.2pt 0; font-size: 0.95em; break-inside: avoid; }
 td, th { border: 0.35pt solid #666; padding: 0.4pt 2pt; vertical-align: top; text-align: left; }
 th { background:#e8e8e8; }
 table.num td, table.num th { text-align: center; padding: 0.3pt 1.5pt; } table.num td.l, table.num th.l { text-align: left; }
 .small { font-size: 0.93em; }
-.rrs { display:flex; gap: 4pt; margin: 1pt 0 1.5pt 0; break-inside: avoid; width: 58%; } .rr { flex:1; } .rr svg { width:100%; height:auto; display:block; } .rrt { font-weight: bold; color:#0033cc; text-align:center; font-size: 0.95em; }
+.rrs { display:flex; gap: 4pt; margin: 0.8pt 0 1pt 0; break-inside: avoid; width: 54%; } .rr { flex:1; } .rr svg { width:100%; height:auto; display:block; } .rrt { font-weight: bold; color:#0033cc; text-align:center; font-size: 0.95em; }
 </style></head><body><div class="side pb"><h1>STA2023 FINAL — SIDE A — Q1 x̄ · Q2 p̂ · Q3 CI for p · Q4 CI for μ · matched pairs <span class="legend"><span class="q">■ GREEN = the question / what to write</span> &nbsp; <span class="d">■ BLUE = the words → what to do</span> &nbsp; ■ BLACK = the math &nbsp; <span class="f">■ RED = recipe / answer</span></span></h1><div class="box">HOW TO USE: find the question type by its SPOT IT line, then the lettered part whose wording matches yours ("Suppose instead" = switched-up versions, each solved from the start). Copy the steps with your numbers. Hints: "area to the LEFT of z" → "less than" = it, "more than" = 1 − it; a RIGHT area or P(Z &gt; z) → the reverse. Probabilities 4 decimals, z and t 2, SE 4.</div>
 <h2>Q1 (6 pts) — SAMPLING DISTRIBUTION OF THE SAMPLE MEAN x̄ (Ch 7.1)</h2>
 <div class="qb"><span class="q">"The charge life of a lithium-ion battery is approximately normal with μ = 90 minutes and σ = 35 minutes."</span></div>
