@@ -2,7 +2,7 @@
 def kf(t): return '<div class="rec"><b>KEY FACTS:</b> ' + t + '</div>'
 n3old = 0.10 * 0.90 * (1.645 / 0.02) ** 2; n3old_c = math.ceil(n3old)
 A = []
-A.append('<div class="box">HOW TO USE: find the question type by its SPOT IT line, then the lettered part whose wording matches yours ("Suppose instead" = switched-up versions, each solved from the start). Copy the steps with your numbers. Hints: "area to the LEFT of z" → "less than" = it, "more than" = 1 − it; a RIGHT area or P(Z &gt; z) → the reverse. Probabilities 4 decimals, z and t 2, SE 4.</div>')
+A.append('<div class="box">HOW TO USE: find the question type by its SPOT IT line, then the lettered part whose wording matches yours ("Suppose instead" = switched-up versions, each solved from the start). Copy the steps with your numbers. <br><b>READING THE HINT:</b> LEFT area, P(Z &lt; z): "less than" = it · "more than" = 1 − it · "between" = left(bigger z) − left(smaller z). RIGHT area, P(Z &gt; z): "more than" = it · "less than" = 1 − it · "between" = right(smaller z) − right(bigger z). Negative z: P(Z &lt; −a) = P(Z &gt; a) (symmetry). P-value: left-tailed = area left of z₀ · right-tailed = area right of z₀ · two-tailed = 2 × the small tail. Same rules for t. Probabilities 4 decimals, z and t 2, SE 4.</div>')
 
 # ---------------- Q1
 A.append('<h2>Q1 (6 pts) — SAMPLING DISTRIBUTION OF THE SAMPLE MEAN x̄ (Ch 7.1)</h2>')
