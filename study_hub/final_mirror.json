@@ -1,0 +1,497 @@
+{
+ "key": "finalmirror",
+ "test": {
+  "key": "finalmirror",
+  "title": "Practice Final — mirror version (Chapters 7–10)",
+  "minutes": 170,
+  "intro": "Same nine question types, point values and order as the posted practice final, with new scenarios and numbers. Hints are printed in each question like the real exam. Work each part on paper with only your cheat sheet and calculator. Numbers: type and press Check answer. Sentences (hypotheses, conditions, interpretations, conclusions): type what you would write on the exam and press Check with AI — Claude grades it against the rubric and tells you what is missing. A wrong answer opens the worked solution.",
+  "questions": [
+   {
+    "points": 6,
+    "prompt": "Question 1 (6 points): Bookshelf Assembly Study\nThe time to assemble a certain bookshelf is approximately normally distributed with mean μ = 48 minutes and standard deviation σ = 12 minutes.\nHints: the area to the left of z = 0.58 is 0.7190; the area to the left of z = 2.33 is 0.9901.",
+    "parts": [
+     {
+      "label": "(a) 2 pt",
+      "question": "What is the probability that a randomly selected customer takes more than 55 minutes? Is this result unusual? (Type the probability.)",
+      "answer": "0.2810",
+      "check": {
+       "type": "number",
+       "value": 0.281,
+       "tol": 0.0006
+      },
+      "solution": "one value → use σ = 12\nz = (55 − 48)/12 = 0.58 → hint: left area 0.7190\nP(X > 55) = 1 − 0.7190 = 0.2810\n0.2810 is not below 0.05 → not unusual"
+     },
+     {
+      "label": "(b) 2 pt",
+      "question": "Describe the sampling distribution of the sample mean x̄ for random samples of n = 16 customers (shape, mean, standard error). Write your description in the box.",
+      "answer": "approximately normal (population is normal), μx̄ = 48, σx̄ = 12/√16 = 3",
+      "check": {
+       "type": "ai",
+       "rubric": "Must state THREE things: (1) the shape is normal / approximately normal, with the reason that the population is normal (or n is irrelevant because the population is normal); (2) the mean of x̄ equals the population mean 48 minutes; (3) the standard error (standard deviation of x̄) = σ/√n = 12/√16 = 3 minutes. Full credit needs all three with the correct numbers; a missing shape or wrong SE (e.g. 12) is not full credit.",
+       "model": "x̄ is approximately normally distributed because the population is normal, with mean μx̄ = μ = 48 minutes and standard error σx̄ = σ/√n = 12/√16 = 3 minutes.",
+       "tol": ""
+      },
+      "solution": "μx̄ = μ = 48\nσx̄ = σ/√n = 12/√16 = 3\nShape: normal, because the population is normal (any n works)."
+     },
+     {
+      "label": "(c) 2 pt",
+      "question": "What is the probability that a random sample of 16 customers has a sample mean assembly time greater than 55 minutes? Is this unusual? (Type the probability.)",
+      "answer": "0.0099",
+      "check": {
+       "type": "number",
+       "value": 0.0099,
+       "tol": 0.0006
+      },
+      "solution": "sample mean → use σx̄ = 3\nz = (55 − 48)/3 = 2.33 → hint: left area 0.9901\nP(x̄ > 55) = 1 − 0.9901 = 0.0099\n0.0099 < 0.05 → unusual (averages vary less than single values)"
+     }
+    ]
+   },
+   {
+    "points": 4,
+    "prompt": "Question 2 (4 points): Dog Ownership Study\nAccording to a national survey, 38% of adults own a dog.\nHints: the area to the left of z = 1.77 is 0.9616; the area to the left of z = -2.53 is 0.0057. Use the sampling distribution of p̂: μp̂ = p and σp̂ = √(p(1 − p)/n).",
+    "parts": [
+     {
+      "label": "(a) 2 pt",
+      "question": "In a random sample of 150 adults, what is the probability that more than 45% own a dog?",
+      "answer": "0.0384",
+      "check": {
+       "type": "number",
+       "value": 0.0384,
+       "tol": 0.0006
+      },
+      "solution": "check: np(1 − p) = 150(0.38)(0.62) = 35.3 ≥ 10 → normal\nσp̂ = √(0.38(0.62)/150) = √0.0015707 = 0.0396\nz = (0.45 − 0.38)/0.0396 = 1.77 → left 0.9616\nP(p̂ > 0.45) = 1 − 0.9616 = 0.0384"
+     },
+     {
+      "label": "(b) 2 pt",
+      "question": "A random sample of 150 residents of one city finds 42 dog owners. What might you conclude about this city compared with all adults? Show the probability you used and state your conclusion in the box.",
+      "answer": "p̂ = 42/150 = 0.28; z = -2.53; P(p̂ ≤ 0.28) = 0.0057 < 0.05 → unusual → this city's residents are LESS likely to own a dog than adults nationally",
+      "check": {
+       "type": "ai",
+       "rubric": "Must (1) compute p̂ = 42/150 = 0.28; (2) get z = (0.28 − 0.38)/0.0396 ≈ −2.53 and the probability P(p̂ ≤ 0.28) ≈ 0.0057 (accept 0.0055–0.0060); (3) say this is unusual because it is below 0.05; (4) conclude that residents of this city appear LESS likely to own a dog than adults nationally (the city differs from the population). A conclusion of 'more likely' or 'no difference' is wrong.",
+       "model": "p̂ = 42/150 = 0.28. z = (0.28 − 0.38)/0.0396 = −2.53, so P(p̂ ≤ 0.28) = 0.0057 < 0.05. Getting a sample proportion this low would be unusual if the city were like the nation, so the city's residents appear less likely to own a dog than adults nationally.",
+       "tol": ""
+      },
+      "solution": "p̂ = 42/150 = 0.28\nz = (0.28 − 0.38)/0.0396 = -2.53 → left area 0.0057\n0.0057 < 0.05 → unusual → the city's residents appear LESS likely to own a dog than adults nationally"
+     }
+    ]
+   },
+   {
+    "points": 12,
+    "prompt": "Question 3 (12 points): Sleep Study\nA survey of 1,240 college students found that 403 of them sleep fewer than 6 hours on weeknights. Use zα/2 = 1.96 for 95% confidence.",
+    "parts": [
+     {
+      "label": "(a) 1 pt",
+      "question": "Find the point estimate of the population proportion of college students who sleep fewer than 6 hours.",
+      "answer": "0.3250",
+      "check": {
+       "type": "number",
+       "value": 0.325,
+       "tol": 0.0006
+      },
+      "solution": "p̂ = x/n = 403/1240 = 0.3250"
+     },
+     {
+      "label": "(b) 2 pt",
+      "question": "Verify that the conditions for constructing a confidence interval for a population proportion are satisfied. Write them in the box.",
+      "answer": "random sample ✓; np̂(1 − p̂) = 1240(0.325)(0.6750) = 272.0 ≥ 10 ✓; n ≤ 0.05N ✓",
+      "check": {
+       "type": "ai",
+       "rubric": "Must list and check all three: (1) the data come from a random sample; (2) np̂(1 − p̂) ≥ 10, with the computation 1240(0.325)(0.6750) ≈ 272 (accept 270–274) ≥ 10; (3) the sample is less than 5% of the population (n ≤ 0.05N) so observations are independent. Missing the numeric check or one of the three conditions is not full credit.",
+       "model": "(1) The 1,240 students are a random sample. (2) np̂(1 − p̂) = 1240(0.325)(0.6750) = 272.0 ≥ 10, so p̂ is approximately normal. (3) 1,240 students is less than 5% of all college students (n ≤ 0.05N), so the observations are independent.",
+       "tol": ""
+      },
+      "solution": "(1) random sample ✓\n(2) np̂(1 − p̂) = 1240(0.325)(0.6750) = 272.0 ≥ 10 ✓\n(3) n ≤ 0.05N: 1,240 is under 5% of all college students ✓"
+     },
+     {
+      "label": "(c) 4 pt",
+      "question": "Construct a 95% confidence interval for this proportion. Enter the lower and upper bounds.",
+      "answer": "(0.2989, 0.3511)",
+      "check": {
+       "type": "numbers",
+       "fields": [
+        {
+         "label": "lower",
+         "value": 0.2989,
+         "tol": 0.0015
+        },
+        {
+         "label": "upper",
+         "value": 0.3511,
+         "tol": 0.0015
+        }
+       ]
+      },
+      "solution": "SE = √(p̂(1 − p̂)/n) = √(0.325(0.6750)/1240) = √0.00017692 = 0.0133\nE = 1.96(0.0133) = 0.0261\np̂ ± E = 0.325 ± 0.0261 → (0.2989, 0.3511)"
+     },
+     {
+      "label": "(d) 2 pt",
+      "question": "Interpret the confidence interval in context. Write your sentence in the box.",
+      "answer": "We are 95% confident that the true proportion of all college students who sleep fewer than 6 hours on weeknights is between 0.2989 and 0.3511.",
+      "check": {
+       "type": "ai",
+       "rubric": "Must say: 95% confident (or 95% confidence) + 'the true/population proportion of ALL college students who sleep fewer than 6 hours' + is between 0.2989 and 0.3511 (accept bounds within ±0.002, or as percents 29.9% to 35.1%). Wrong: '95% probability that p is in the interval', '95% of students', or interpreting about the sample.",
+       "model": "We are 95% confident that the true proportion of all college students who sleep fewer than 6 hours on weeknights is between 0.2989 and 0.3511.",
+       "tol": ""
+      },
+      "solution": "We are 95% confident that the true proportion of all college students who sleep fewer than 6 hours on weeknights is between 0.2989 and 0.3511 (about 29.9% to 35.1%)."
+     },
+     {
+      "label": "(e) 3 pt",
+      "question": "Determine the sample size needed to estimate the proportion with a margin of error of 2.5% at the 95% confidence level, using the point estimate from part (a).",
+      "answer": "1349",
+      "check": {
+       "type": "number",
+       "value": 1349,
+       "tol": 0.5
+      },
+      "solution": "n = p̂(1 − p̂)(zα/2 / E)² = 0.325(0.6750)(1.96/0.025)² = 0.2194(6146.56) = 1348.4 → round UP → 1349"
+     }
+    ]
+   },
+   {
+    "points": 8,
+    "prompt": "Question 4 (8 points): Commute Time Study\nA random sample of n = 36 commuters was asked how long their commute takes. The sample mean and sample standard deviation were x̄ = 27.4 minutes and s = 9.6 minutes.\nHint: for 95% confidence with df = 35, use tα/2 ≈ 2.03.",
+    "parts": [
+     {
+      "label": "(a) 2 pt",
+      "question": "State the assumptions/conditions required to construct a confidence interval for the population mean in this setting. Write them in the box.",
+      "answer": "random sample; n = 36 ≥ 30 so x̄ is approximately normal by the CLT (no outliers); n ≤ 0.05N (independent); σ unknown → t with df = 35",
+      "check": {
+       "type": "ai",
+       "rubric": "Must include: (1) simple random sample; (2) the population is normal OR the sample size is large (n = 36 ≥ 30, Central Limit Theorem) with no outliers; (3) the sample is less than 5% of the population / observations independent. Mentioning that σ is unknown so the t-distribution with df = 35 is used is a plus but not required. Missing the n ≥ 30 / normality condition is not full credit.",
+       "model": "(1) The 36 commuters are a simple random sample. (2) n = 36 ≥ 30, so by the Central Limit Theorem the sampling distribution of x̄ is approximately normal (no outliers). (3) 36 is less than 5% of all commuters, so the observations are independent. Because σ is unknown we use t with df = 35.",
+       "tol": ""
+      },
+      "solution": "(1) random sample ✓\n(2) n = 36 ≥ 30 → CLT → x̄ approximately normal (no outliers) ✓\n(3) n ≤ 0.05N → independent ✓\nσ unknown → t-distribution, df = n − 1 = 35"
+     },
+     {
+      "label": "(b) 4 pt",
+      "question": "Construct a 95% confidence interval for the mean commute time of all commuters. Enter the lower and upper bounds (2 decimals).",
+      "answer": "(24.15, 30.65) minutes",
+      "check": {
+       "type": "numbers",
+       "fields": [
+        {
+         "label": "lower",
+         "value": 24.15,
+         "tol": 0.03
+        },
+        {
+         "label": "upper",
+         "value": 30.65,
+         "tol": 0.03
+        }
+       ]
+      },
+      "solution": "s/√n = 9.6/√36 = 9.6/6 = 1.6000\nE = tα/2 · s/√n = 2.03(1.6000) = 3.25\nx̄ ± E = 27.4 ± 3.25 → (24.15, 30.65)"
+     },
+     {
+      "label": "(c) 2 pt",
+      "question": "Interpret your confidence interval in context. Write your sentence in the box.",
+      "answer": "We are 95% confident that the mean commute time of all commuters is between 24.15 and 30.65 minutes.",
+      "check": {
+       "type": "ai",
+       "rubric": "Must say: 95% confident + 'the (population) mean commute time of ALL commuters' + between 24.15 and 30.65 minutes (accept ±0.05). Wrong: '95% of commuters', '95% probability', or a statement about the sample mean.",
+       "model": "We are 95% confident that the mean commute time of all commuters is between 24.15 and 30.65 minutes.",
+       "tol": ""
+      },
+      "solution": "We are 95% confident that the mean commute time of all commuters is between 24.15 and 30.65 minutes."
+     }
+    ]
+   },
+   {
+    "points": 10,
+    "prompt": "Question 5 (10 points): Exercise Study\nNationally, the proportion of adults who exercise regularly is p₀ = 0.3. A health official believes the proportion in her city is HIGHER than the national proportion. A random sample of n = 250 adults from the city found that x = 92 exercise regularly. Use α = 0.05.\nHint: you may use zα = 1.645.",
+    "parts": [
+     {
+      "label": "(a) 2 pt",
+      "question": "State the null and alternative hypotheses and identify the type of test. Write them in the box.",
+      "answer": "H₀: p = 0.30 vs H₁: p > 0.30; right-tailed one-sample z-test for a population proportion",
+      "check": {
+       "type": "ai",
+       "rubric": "Must have H0: p = 0.30 (equality) and H1: p > 0.30 (greater than), AND identify the test as right-tailed (upper-tailed) and as a test about a population proportion (z-test). H1 with < or ≠, or H0 written with an inequality, is wrong. Using p̂ or 0.368 in the hypotheses is wrong.",
+       "model": "H₀: p = 0.30 versus H₁: p > 0.30. Because the official believes the proportion is higher, this is a right-tailed one-sample z-test for a population proportion.",
+       "tol": ""
+      },
+      "solution": "H₀: p = 0.30\nH₁: p > 0.30  (\"higher\" → right-tailed)\nOne-sample z-test for a population proportion"
+     },
+     {
+      "label": "(b) 2 pt",
+      "question": "Check the assumptions for a one-sample z-test for a population proportion. Write them in the box.",
+      "answer": "random sample ✓; np₀(1 − p₀) = 250(0.3)(0.70) = 52.5 ≥ 10 ✓; n ≤ 0.05N ✓",
+      "check": {
+       "type": "ai",
+       "rubric": "Must check: (1) random sample; (2) np0(1 − p0) ≥ 10 using p0 = 0.30 (NOT p̂): 250(0.30)(0.70) = 52.5 ≥ 10; (3) n ≤ 0.05N (the 250 adults are under 5% of the city's adults, independence). Using p̂ = 0.368 in the check is a minor error (note it) but accept if the three conditions are present.",
+       "model": "(1) The 250 adults are a random sample. (2) np₀(1 − p₀) = 250(0.30)(0.70) = 52.5 ≥ 10. (3) 250 is less than 5% of the city's adults (n ≤ 0.05N), so the observations are independent.",
+       "tol": ""
+      },
+      "solution": "(1) random sample ✓\n(2) np₀(1 − p₀) = 250(0.3)(0.70) = 52.5 ≥ 10 ✓ (use p₀, not p̂)\n(3) n ≤ 0.05N ✓"
+     },
+     {
+      "label": "(c) 3 pt",
+      "question": "Compute the test statistic z.",
+      "answer": "z₀ = 2.34",
+      "check": {
+       "type": "number",
+       "value": 2.34,
+       "tol": 0.02,
+       "label": "z"
+      },
+      "solution": "p̂ = 92/250 = 0.368\nSE = √(p₀(1 − p₀)/n) = √(0.3(0.70)/250) = √0.000840 = 0.0290\nz₀ = (p̂ − p₀)/SE = (0.368 − 0.3)/0.0290 = 0.068/0.0290 = 2.34"
+     },
+     {
+      "label": "(d) 2 pt",
+      "question": "Using the critical value approach (zα = 1.645), determine the rejection region and whether to reject H₀.",
+      "answer": "rejection region z > 1.645; z₀ = 2.34 is inside → reject H₀",
+      "check": {
+       "type": "choice",
+       "options": [
+        "Reject H₀",
+        "Do not reject H₀"
+       ],
+       "correct": "Reject H₀"
+      },
+      "solution": "right-tailed → rejection region z > 1.645\nz₀ = 2.34 > 1.645 → in the rejection region → reject H₀"
+     },
+     {
+      "label": "(e) 1 pt",
+      "question": "State your conclusion in context. Write it in the box.",
+      "answer": "There is sufficient evidence at α = 0.05 to conclude that the proportion of adults in this city who exercise regularly is higher than the national proportion of 0.30.",
+      "check": {
+       "type": "ai",
+       "rubric": "Must say: reject H0 / there IS sufficient evidence, at the 0.05 level, that the proportion of adults in the city who exercise regularly is HIGHER (greater) than 0.30 / the national proportion. Saying 'accept H1' without 'sufficient evidence' is acceptable if the direction and context are right; 'not enough evidence' or 'equal' is wrong; a conclusion with no context (no mention of exercise/city) is incomplete.",
+       "model": "Reject H₀. There is sufficient evidence at the α = 0.05 level of significance to conclude that the proportion of adults in this city who exercise regularly is higher than the national proportion of 0.30.",
+       "tol": ""
+      },
+      "solution": "Reject H₀. There is sufficient evidence at α = 0.05 to conclude that the proportion of adults in this city who exercise regularly is higher than 30%."
+     }
+    ]
+   },
+   {
+    "points": 10,
+    "prompt": "Question 6 (10 points): Cereal Box Study\nA cereal box label says the box contains 18.0 ounces. A consumer group suspects the boxes are UNDERFILLED (contain less than 18.0 ounces on average). A random sample of n = 49 boxes produced x̄ = 17.82 ounces and s = 0.63 ounces. Use α = 0.05 and a one-sample t-test.\nHint: you may use tα ≈ −1.68 (df = 48).",
+    "parts": [
+     {
+      "label": "(a) 2 pt",
+      "question": "State the null and alternative hypotheses. Write them in the box.",
+      "answer": "H₀: μ = 18.0 vs H₁: μ < 18.0 (left-tailed)",
+      "check": {
+       "type": "ai",
+       "rubric": "Must have H0: μ = 18 (or 18.0) and H1: μ < 18. Identifying it as left-tailed is a plus. H1 with > or ≠ is wrong; hypotheses written with x̄ or 17.82 are wrong.",
+       "model": "H₀: μ = 18.0 ounces versus H₁: μ < 18.0 ounces (left-tailed, because the group suspects underfilling).",
+       "tol": ""
+      },
+      "solution": "H₀: μ = 18.0\nH₁: μ < 18.0  (\"less than\" → left-tailed)"
+     },
+     {
+      "label": "(b) 2 pt",
+      "question": "Verify the assumptions for a one-sample t-test. Write them in the box.",
+      "answer": "random sample ✓; n = 49 ≥ 30 → x̄ approximately normal by the CLT (no outliers) ✓; n ≤ 0.05N ✓; σ unknown → t with df = 48",
+      "check": {
+       "type": "ai",
+       "rubric": "Must include: (1) random sample; (2) n = 49 ≥ 30 so the CLT makes x̄ approximately normal (or population normal), no outliers; (3) sample under 5% of population / independent. Noting σ unknown → t, df = 48 is a plus.",
+       "model": "(1) The 49 boxes are a random sample. (2) n = 49 ≥ 30, so x̄ is approximately normal by the Central Limit Theorem (no outliers). (3) 49 boxes is under 5% of all boxes, so the observations are independent. σ is unknown, so we use t with df = 48.",
+       "tol": ""
+      },
+      "solution": "(1) random sample ✓\n(2) n = 49 ≥ 30 → CLT (no outliers) ✓\n(3) n ≤ 0.05N ✓\nσ unknown → t, df = 48"
+     },
+     {
+      "label": "(c) 3 pt",
+      "question": "Compute the test statistic t.",
+      "answer": "t₀ = -2.00",
+      "check": {
+       "type": "number",
+       "value": -2.0,
+       "tol": 0.02,
+       "label": "t"
+      },
+      "solution": "s/√n = 0.63/√49 = 0.63/7 = 0.0900\nt₀ = (x̄ − μ₀)/(s/√n) = (17.82 − 18.0)/0.0900 = -0.18/0.0900 = -2.00"
+     },
+     {
+      "label": "(d) 2 pt",
+      "question": "Using the critical value approach (tα ≈ −1.68), determine whether to reject H₀.",
+      "answer": "rejection region t < −1.68; t₀ = −2.00 is inside → reject H₀",
+      "check": {
+       "type": "choice",
+       "options": [
+        "Reject H₀",
+        "Do not reject H₀"
+       ],
+       "correct": "Reject H₀"
+      },
+      "solution": "left-tailed → rejection region t < −1.68\nt₀ = -2.00 < −1.68 → reject H₀"
+     },
+     {
+      "label": "(e) 1 pt",
+      "question": "State your conclusion in context. Write it in the box.",
+      "answer": "There is sufficient evidence at α = 0.05 to conclude that the boxes contain less than 18.0 ounces on average (they are underfilled).",
+      "check": {
+       "type": "ai",
+       "rubric": "Must say: reject H0 / sufficient evidence at α = 0.05 that the mean amount of cereal is LESS than 18 ounces (the boxes are underfilled). Direction must be 'less/underfilled'; 'not enough evidence' is wrong; must mention cereal/boxes/18 oz for context.",
+       "model": "Reject H₀. There is sufficient evidence at the α = 0.05 level to conclude that the mean amount of cereal in the boxes is less than 18.0 ounces, so the boxes appear to be underfilled.",
+       "tol": ""
+      },
+      "solution": "Reject H₀. There is sufficient evidence at α = 0.05 that the mean fill is less than 18.0 ounces (underfilled)."
+     }
+    ]
+   },
+   {
+    "points": 8,
+    "prompt": "Question 7 (8 points): Four-Day Work Week Survey\nA polling organization conducted two independent surveys about support for a four-day work week.\n• In 2022, 312 out of 520 adults surveyed supported it.\n• In 2025, 414 out of 600 adults surveyed supported it.\nHint: for a 90% confidence interval, use zα/2 = 1.645.",
+    "parts": [
+     {
+      "label": "(a) 2 pt",
+      "question": "State the assumptions/conditions required to construct a confidence interval for the difference between two population proportions. Write them in the box.",
+      "answer": "two independent random samples ✓; n₁p̂₁(1 − p̂₁) = 600(0.69)(0.31) = 128.3 ≥ 10 and n₂p̂₂(1 − p̂₂) = 520(0.6)(0.40) = 124.8 ≥ 10 ✓; each n ≤ 0.05N ✓",
+      "check": {
+       "type": "ai",
+       "rubric": "Must include: (1) the two samples are independent random samples; (2) n1·p̂1(1 − p̂1) ≥ 10 AND n2·p̂2(1 − p̂2) ≥ 10 (numeric checks ≈ 128 and 125 are ideal; accept the condition stated without numbers for partial credit only); (3) each sample is less than 5% of its population. ",
+       "model": "(1) The two surveys are independent random samples. (2) n₁p̂₁(1 − p̂₁) = 600(0.69)(0.31) = 128.3 ≥ 10 and n₂p̂₂(1 − p̂₂) = 520(0.6)(0.40) = 124.8 ≥ 10. (3) Each sample is less than 5% of all adults (n ≤ 0.05N).",
+       "tol": ""
+      },
+      "solution": "p̂₂₀₂₅ = 414/600 = 0.69, p̂₂₀₂₂ = 312/520 = 0.6\n(1) independent random samples ✓\n(2) 600(0.69)(0.31) = 128.3 ≥ 10 and 520(0.6)(0.40) = 124.8 ≥ 10 ✓\n(3) each n ≤ 0.05N ✓"
+     },
+     {
+      "label": "(b) 4 pt",
+      "question": "Construct a 90% confidence interval for the difference in the population proportions, p₂₀₂₅ − p₂₀₂₂. Enter the lower and upper bounds.",
+      "answer": "(0.0430, 0.1370)",
+      "check": {
+       "type": "numbers",
+       "fields": [
+        {
+         "label": "lower",
+         "value": 0.043,
+         "tol": 0.002
+        },
+        {
+         "label": "upper",
+         "value": 0.137,
+         "tol": 0.002
+        }
+       ]
+      },
+      "solution": "p̂₁ − p̂₂ = 0.69 − 0.6 = 0.09\nSE = √(0.69(0.31)/600 + 0.6(0.40)/520) = √(0.0003565 + 0.0004615) = √0.0008180 = 0.0286\nE = 1.645(0.0286) = 0.0470\n0.09 ± 0.0470 → (0.0430, 0.1370)"
+     },
+     {
+      "label": "(c) 2 pt",
+      "question": "Interpret your confidence interval in the context of the study. Write your sentence in the box.",
+      "answer": "We are 90% confident that the proportion supporting a four-day work week in 2025 is between 0.0430 and 0.1370 higher than in 2022; since 0 is not in the interval, support increased significantly.",
+      "check": {
+       "type": "ai",
+       "rubric": "Must say: 90% confident + the difference in population proportions (2025 minus 2022) is between 0.043 and 0.137 (accept ±0.003) + because the whole interval is positive / 0 is not in it, the 2025 proportion is significantly HIGHER than 2022 (support increased). Saying 'no significant difference' is wrong (0 is not in the interval).",
+       "model": "We are 90% confident that the difference in the proportion of adults supporting a four-day work week (2025 minus 2022) is between 0.0430 and 0.1370. Because the interval is entirely positive, support was significantly higher in 2025 than in 2022.",
+       "tol": ""
+      },
+      "solution": "We are 90% confident that p₂₀₂₅ − p₂₀₂₂ is between 0.0430 and 0.1370. The interval is entirely positive (0 is not inside) → support was significantly higher in 2025."
+     }
+    ]
+   },
+   {
+    "points": 10,
+    "prompt": "Question 8 (10 points): Teaching Method Study\nA researcher compared final exam scores for students taught with two different methods. The sample statistics are:\nGroup | n | x̄ | s\nMethod A | 18 | 78.2 | 8.4\nMethod B | 15 | 72.5 | 9.1\nAssume the two samples are independent and the normality condition is satisfied for both groups. At the α = 0.05 level, test the claim that the two methods have DIFFERENT mean scores. Use df ≈ 28 and tα/2 = 2.05, so the critical values are t = −2.05 and t = 2.05.",
+    "parts": [
+     {
+      "label": "(a) 2 pt",
+      "question": "State the null and alternative hypotheses. Write them in the box.",
+      "answer": "H₀: μA = μB vs H₁: μA ≠ μB (two-tailed)",
+      "check": {
+       "type": "ai",
+       "rubric": "Must have H0: μA = μB (or μ1 − μ2 = 0) and H1: μA ≠ μB (not equal). A one-sided H1 (< or >) is wrong because the claim is 'different'. Hypotheses about x̄ are wrong.",
+       "model": "H₀: μA = μB versus H₁: μA ≠ μB (two-tailed, because the claim is that the means are different).",
+       "tol": ""
+      },
+      "solution": "H₀: μA = μB\nH₁: μA ≠ μB  (\"different\" → two-tailed)"
+     },
+     {
+      "label": "(b) 3 pt",
+      "question": "Calculate the test statistic using the independent two-sample t-test.",
+      "answer": "t₀ = 1.86",
+      "check": {
+       "type": "number",
+       "value": 1.86,
+       "tol": 0.02,
+       "label": "t"
+      },
+      "solution": "s₁²/n₁ + s₂²/n₂ = 8.4²/18 + 9.1²/15 = 70.56/18 + 82.81/15 = 3.9200 + 5.5207 = 9.4407\n√9.4407 = 3.0726\nt₀ = (78.2 − 72.5)/3.0726 = 5.7/3.0726 = 1.86"
+     },
+     {
+      "label": "(c) 3 pt",
+      "question": "Use the classical critical-value approach (critical values ±2.05) to make your decision.",
+      "answer": "rejection region t < −2.05 or t > 2.05; t₀ = 1.86 is NOT inside → do not reject H₀",
+      "check": {
+       "type": "choice",
+       "options": [
+        "Reject H₀",
+        "Do not reject H₀"
+       ],
+       "correct": "Do not reject H₀"
+      },
+      "solution": "two-tailed → rejection region t < −2.05 or t > 2.05\n|t₀| = 1.86 < 2.05 → not in the rejection region → do not reject H₀"
+     },
+     {
+      "label": "(d) 2 pt",
+      "question": "State your conclusion in the context of the study. Write it in the box.",
+      "answer": "There is not sufficient evidence at α = 0.05 to conclude that the two teaching methods have different mean exam scores.",
+      "check": {
+       "type": "ai",
+       "rubric": "Must say: do not reject H0 / there is NOT sufficient evidence at α = 0.05 that the two methods have different mean scores. Saying there IS a difference, or 'accept H0 / the means are equal', is wrong. Must mention teaching methods / exam scores for context.",
+       "model": "Do not reject H₀. There is not sufficient evidence at the α = 0.05 level to conclude that the two teaching methods have different mean final exam scores.",
+       "tol": ""
+      },
+      "solution": "Do not reject H₀. There is not sufficient evidence at α = 0.05 that the mean scores differ between the two methods (never say 'accept H₀')."
+     }
+    ]
+   },
+   {
+    "points": 8,
+    "prompt": "Question 9 (8 points): Fertilizer Study\nAn agricultural researcher compared tomato yields (pounds per plant) for two fertilizers. Plants were randomly assigned to one of the two fertilizers.\nGroup | n | x̄ | s\nFertilizer A | 40 | 22.6 | 4.8\nFertilizer B | 36 | 20.1 | 5.2\nAssume the samples are independent and the populations are approximately normal with no outliers. Construct and interpret a 95% confidence interval for μA − μB. Use df ≈ 71 and tα/2 = 1.99.",
+    "parts": [
+     {
+      "label": "(a) 2 pt",
+      "question": "Calculate the point estimate x̄A − x̄B.",
+      "answer": "2.5",
+      "check": {
+       "type": "number",
+       "value": 2.5,
+       "tol": 0.011
+      },
+      "solution": "x̄A − x̄B = 22.6 − 20.1 = 2.5"
+     },
+     {
+      "label": "(b) 4 pt",
+      "question": "Construct the 95% confidence interval for μA − μB. Enter the lower and upper bounds (2 decimals).",
+      "answer": "(0.21, 4.79)",
+      "check": {
+       "type": "numbers",
+       "fields": [
+        {
+         "label": "lower",
+         "value": 0.21,
+         "tol": 0.03
+        },
+        {
+         "label": "upper",
+         "value": 4.79,
+         "tol": 0.03
+        }
+       ]
+      },
+      "solution": "SE = √(4.8²/40 + 5.2²/36) = √(23.04/40 + 27.04/36) = √(0.5760 + 0.7511) = √1.3271 = 1.1520\nE = 1.99(1.1520) = 2.29\n2.5 ± 2.29 → (0.21, 4.79)"
+     },
+     {
+      "label": "(c) 2 pt",
+      "question": "Interpret the confidence interval in the context of the study. Write your sentence in the box.",
+      "answer": "We are 95% confident that the mean yield with Fertilizer A exceeds that with Fertilizer B by between 0.21 and 4.79 pounds per plant; the interval is entirely positive, so A gives a higher mean yield.",
+      "check": {
+       "type": "ai",
+       "rubric": "Must say: 95% confident + the difference in mean yields (A minus B) is between 0.21 and 4.79 pounds (accept ±0.05) + because the interval is entirely positive (0 not inside), Fertilizer A has a significantly higher mean yield. 'No significant difference' is wrong.",
+       "model": "We are 95% confident that the mean tomato yield with Fertilizer A is between 0.21 and 4.79 pounds per plant higher than with Fertilizer B. Because the interval does not contain 0, Fertilizer A produces a significantly higher mean yield.",
+       "tol": ""
+      },
+      "solution": "We are 95% confident that μA − μB is between 0.21 and 4.79 pounds. Entirely positive → Fertilizer A yields more on average."
+     }
+    ]
+   }
+  ]
+ }
+}

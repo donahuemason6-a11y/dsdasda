@@ -69,9 +69,11 @@ M2 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mi
 mirror_tests = [dict(M2["test"], key="mirror2")]
 D50 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "drill50.json")))
 drill_tests = [dict(D50["test"], key="drill50")]
-DATA = json.dumps({"mini": mini_tests, "big": big_tests, "mirror": mirror_tests, "drill": drill_tests}, ensure_ascii=False)
+FM = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "final_mirror.json")))
+final_tests = [dict(FM["test"], key="finalmirror")]
+DATA = json.dumps({"mini": mini_tests, "big": big_tests, "mirror": mirror_tests, "drill": drill_tests, "final": final_tests}, ensure_ascii=False)
 
-PAGE = r"""<title>Exam 2 Study Hub</title>
+PAGE = r"""<title>STA2023 Study Hub</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -190,12 +192,15 @@ button.b.ok[aria-pressed="true"], button.b.bad[aria-pressed="true"]{color:var(--
 .timer.over{color:var(--bad); border-color:var(--bad)}
 .ptable{border-collapse:collapse; margin:6px 0 8px; font-size:.95rem} .ptable td, .ptable th{border:1px solid color-mix(in srgb, var(--line) 70%, var(--fg)); padding:3px 10px; text-align:center} .ptable th{background:var(--bg)}
 .prompt{white-space:normal}
+.aibox{margin:6px 0} .ta{width:100%; box-sizing:border-box; font:inherit; font-size:1rem; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--paper); color:var(--fg); resize:vertical; min-height:64px}
+.aifb{margin-top:6px; font-size:.95rem; line-height:1.4} .aifb.ok{color:var(--ok)} .aifb.bad{color:var(--bad)} .aifb.warn{color:#9a5b00} .aifb.note{color:var(--muted)}
 </style>
 
 <header class="top"><div class="wrap">
-<h1>Exam 2 Study Hub — Chapters 4–6</h1>
-<p class="sub">Exam tomorrow 1:00 PM. Plan → learn → practice → full exams. Progress saves in this browser.</p>
+<h1>STA2023 Study Hub</h1>
+<p class="sub"><b>Final exam today 1:00 PM (Chapters 7–10):</b> use the <b>FINAL EXAM practice</b> tab — a mirror of the practice final with a check under every part. The other tabs are the Exam 2 (Chapters 4–6) material. Progress saves in this browser.</p>
 <nav class="tabs" role="tablist">
+<button role="tab" aria-selected="false" data-tab="final">FINAL EXAM practice</button>
 <button role="tab" aria-selected="true" data-tab="plan">Plan</button>
 <button role="tab" aria-selected="false" data-tab="learn">Learn</button>
 <button role="tab" aria-selected="false" data-tab="mini">Quizzes</button>
@@ -513,6 +518,13 @@ Empirical Rule 68 / 95 / 99.7     IQR = Q₃ − Q₁, fences Q₁ − 1.5·IQR,
 <p class="small">Fifty random questions mixed across all seven types (table, valid?, discrete, binomial, uniform, z, normal). Each one stands alone. Solve on paper with only the cheat sheet and calculator, type the answer, press <b>Check answer</b>. Wrong → the worked solution opens. Probabilities to 4 decimals; μ, σ to 2; x values to 1 decimal. z hints are printed in the question like the real exam.</p>
 <div id="drill-root"></div>
 </section>
+
+<!-- ================= FINAL EXAM MIRROR ================= -->
+<section class="view" id="view-final" hidden>
+<h2>Final exam practice — a mirror of the posted practice final (Chapters 7–10)</h2>
+<p class="small">Nine questions in the same order, with the same point values and part structure as the practice final, but new scenarios and numbers. Start the 170-minute timer, work on paper with only the cheat sheet and a calculator, then check each part. <b>Numbers</b>: type the value and press Check answer. <b>Sentences</b> (hypotheses, conditions, interpretations, conclusions): type exactly what you would write on the exam and press <b>Check with AI</b> — the first time, Claude asks your permission to grade; it then scores the sentence against the rubric and tells you what is missing. If AI checking is not available in your viewer, the model answer opens for you to compare.</p>
+<div id="final-root"></div>
+</section>
 </main>
 
 <script id="data" type="application/json">__DATA__</script>
@@ -532,8 +544,8 @@ Empirical Rule 68 / 95 / 99.7     IQR = Q₃ − Q₁, fences Q₁ − 1.5·IQR,
   }
   tabs.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.tab); }); });
   var h = (location.hash||'').replace('#',''); var saved = store('tab');
-  show(['plan','learn','mini','exam','explained','ref','mirror','drill'].indexOf(h)>=0 ? h : (saved || 'plan'));
-  window.addEventListener('hashchange', function(){ var x=(location.hash||'').replace('#',''); if(['plan','learn','mini','exam','explained','ref','mirror','drill'].indexOf(x)>=0) show(x); });
+  show(['plan','learn','mini','exam','explained','ref','mirror','drill','final'].indexOf(h)>=0 ? h : 'final');
+  window.addEventListener('hashchange', function(){ var x=(location.hash||'').replace('#',''); if(['plan','learn','mini','exam','explained','ref','mirror','drill','final'].indexOf(x)>=0) show(x); });
 
   /* plan checkboxes */
   document.querySelectorAll('ol.plan').forEach(function(ol){
@@ -570,6 +582,30 @@ Empirical Rule 68 / 95 / 99.7     IQR = Q₃ − Q₁, fences Q₁ − 1.5·IQR,
   function renderPrompt(txt){ var lines=String(txt).split('\n'); var html=''; var rows=[];
     function flush(){ if(!rows.length) return; var counts={}; rows.forEach(function(r){ counts[r.split('|').length]=1; }); if(rows.length<2 || Object.keys(counts).length>1){ rows.forEach(function(r){ html+='<div>'+esc(r)+'</div>'; }); rows=[]; return; } html+='<div class="tscroll"><table class="ptable">'+rows.map(function(r,i){ var cells=r.split('|').map(function(c){return c.trim();}); return '<tr>'+cells.map(function(c){ return i===0?'<th>'+esc(c)+'</th>':'<td>'+esc(c)+'</td>'; }).join('')+'</tr>'; }).join('')+'</table></div>'; rows=[]; }
     lines.forEach(function(ln){ if(ln.indexOf('|')>=0){ rows.push(ln); } else { flush(); if(ln.trim()) html+='<div>'+esc(ln)+'</div>'; } }); flush(); return html; }
+  var SAMPLE = null, SAMPLE_READY = false;
+  (function(){ try{ if(window.claude && typeof window.claude.use==='function'){ window.claude.use('sample').then(function(s){ SAMPLE = s; SAMPLE_READY = true; }, function(){ SAMPLE_READY = true; }); } else { SAMPLE_READY = true; } }catch(e){ SAMPLE_READY = true; } })();
+  function aiCopy(code){ return ({not_granted:'AI checking is turned off for this page in your account, so compare your sentence with the model answer below.', sampling_disabled:'Claude is not available on this account here; compare with the model answer below.', rate_limited:'Claude is busy or you have hit a usage limit — wait a minute and press Check with AI again, or compare with the model answer.', session_expired:'Your claude.ai session expired — sign in again, then retry.', invalid_json:'The grader did not answer in the expected format — press Check with AI once more.', cancelled:'Stopped.', refused:'The grader declined this input; compare with the model answer.'})[code] || 'AI checking hit a problem — try once more, or compare with the model answer below.'; }
+  function aiCheck(pd, id, chk, p, q, btn){
+    var ta = pd.querySelector('#ta-'+CSS.escape(id)); var out = pd.querySelector('#aifb-'+CSS.escape(id)); var fb = pd.querySelector('#fb-'+CSS.escape(id));
+    var ans = (ta.value||'').trim(); if(!ans){ out.className='aifb bad'; out.textContent='Type your answer first.'; return; }
+    function showModel(){ var a=pd.querySelector('.ans'); a.hidden=false; var sb=pd.querySelector('[data-act=show]'); if(sb) sb.textContent='Hide model answer'; }
+    if(!SAMPLE){ out.className='aifb note'; out.textContent = SAMPLE_READY ? 'AI checking is not available in this viewer. Compare your sentence with the model answer below and mark yourself with Got it / Missed it.' : 'The AI grader is still loading (give it a few seconds), or it is not available here. Compare with the model answer below for now.'; showModel(); selfMark(pd, id, out); return; }
+    var prompt = 'You are grading one short written answer on an introductory statistics final exam (STA2023, Sullivan textbook). Grade CONTENT, not wording or grammar. Be strict about: the direction of an inequality, the correct parameter (p vs mu), numbers within the tolerance given, the level of significance when the rubric asks for it, and context words. Students may abbreviate (H0, H1, mu, sigma, p-hat, x-bar, <, >, =/=).\n\nQUESTION CONTEXT:\n' + String(q.prompt||'').slice(0,1500) + '\n\nPART ASKED: ' + p.question + '\n\nRUBRIC (what full credit requires): ' + chk.rubric + '\n\nMODEL ANSWER: ' + chk.model + '\n\nSTUDENT ANSWER:\n' + ans.slice(0,2000) + '\n\nReply with ONLY a JSON object: {"verdict": "correct" | "partial" | "incorrect", "missing": [short strings naming each missing or wrong element], "feedback": "one or two plain sentences telling the student what to fix, written to the student"}. Use "correct" only when every required element is present and right; "partial" when the main idea is right but something required is missing or imprecise; "incorrect" when the direction, parameter, decision or conclusion is wrong or the answer is empty of content.';
+    var box = pd.closest('[id^=quiz-]'); var st = (box && box._state) || {}; function save(){ if(box && box._save) box._save(); }
+    var ctl = new AbortController(); pd._aictl = ctl; var stop = pd.querySelector('[data-act=stopai]'); if(stop) stop.hidden=false; btn.disabled = true;
+    out.className='aifb note'; out.textContent='Thinking… (the first time, Claude asks your permission to grade)';
+    SAMPLE.json(prompt, {modelTier:'default', signal: ctl.signal, cache: false}).then(function(r){
+      var v = r && typeof r==='object' ? String(r.verdict||'').toLowerCase() : '';
+      var miss = (r && Array.isArray(r.missing)) ? r.missing.map(String).filter(Boolean) : [];
+      var fbk = r && r.feedback ? String(r.feedback) : '';
+      if(v==='correct'){ out.className='aifb ok'; out.textContent = '✓ Correct. ' + fbk; st[id]='ok'; }
+      else if(v==='partial'){ out.className='aifb warn'; out.textContent = '◐ Partly right. ' + (miss.length? 'Missing or imprecise: ' + miss.join('; ') + '. ' : '') + fbk; st[id]='bad'; showModel(); }
+      else { out.className='aifb bad'; out.textContent = '✗ Not correct. ' + (miss.length? 'Problems: ' + miss.join('; ') + '. ' : '') + fbk; st[id]='bad'; showModel(); }
+      fb.className=''; fb.textContent=''; save();
+    }).catch(function(e){ var code = e && e.code ? e.code : 'upstream_error'; out.className = 'aifb ' + (code==='cancelled'?'note':'bad'); out.textContent = aiCopy(code); if(code!=='cancelled') { showModel(); if(code==='not_granted' || code==='sampling_disabled' || code==='not_declared' || code==='capability_disabled') { SAMPLE = null; selfMark(pd, id, out); } } })
+    .then(function(){ btn.disabled=false; if(stop) stop.hidden=true; });
+  }
+  function selfMark(pd, id, out){ if(pd.querySelector('[data-act=okai]')) return; var d=document.createElement('div'); d.className='btns'; d.innerHTML='<button class="b ok" data-act="okai">Got it</button><button class="b bad" data-act="badai">Missed it</button>'; d.addEventListener('click', function(ev){ var b=ev.target.closest('button'); if(!b) return; ev.stopPropagation(); var box = pd.closest('[id^=quiz-]'); var st = box && box._state; if(st){ st[id] = b.dataset.act==='okai' ? 'ok' : 'bad'; box._save(); } out.className='aifb note'; out.textContent = b.dataset.act==='okai' ? 'Marked as got it.' : 'Marked as missed — reread the model answer.'; }); out.after(d); }
   function renderTest(t, root, kind){
     var box = document.createElement('div'); box.id = 'quiz-'+t.key;
     var total = 0; t.questions.forEach(function(q){ q.parts.forEach(function(){ total++; }); });
@@ -578,14 +614,16 @@ Empirical Rule 68 / 95 / 99.7     IQR = Q₃ − Q₁, fences Q₁ − 1.5·IQR,
     box.appendChild(head);
     if(kind==='big'){
       var tm = document.createElement('div'); tm.className='timer'; tm.setAttribute('role','timer');
-      tm.innerHTML = '⏱ <span id="tmv-'+t.key+'">50:00</span><button class="b primary" data-act="start">Start 50 min</button><button class="b" data-act="treset">Reset timer</button>';
+      var MIN = t.minutes || 50;
+      tm.innerHTML = '⏱ <span id="tmv-'+t.key+'">'+MIN+':00</span><button class="b primary" data-act="start">Start '+MIN+' min</button><button class="b" data-act="treset">Reset timer</button>';
       head.appendChild(tm);
       var tkey='timer-'+t.key;
-      function tick(){ var end=parseInt(store(tkey)||'0',10); var v=document.getElementById('tmv-'+t.key); if(!v) return; if(!end){ v.textContent='50:00'; tm.classList.remove('over'); return; } var rem=Math.round((end-Date.now())/1000); if(rem<=0){ v.textContent='Time!'; tm.classList.add('over'); return; } tm.classList.remove('over'); var m=Math.floor(rem/60), sc=rem%60; v.textContent=(m<10?'0':'')+m+':'+(sc<10?'0':'')+sc; }
-      tm.addEventListener('click', function(ev){ var b=ev.target.closest('button'); if(!b) return; if(b.dataset.act==='start'){ store(tkey, String(Date.now()+50*60*1000)); } else { store(tkey, '0'); } tick(); });
+      function tick(){ var end=parseInt(store(tkey)||'0',10); var v=document.getElementById('tmv-'+t.key); if(!v) return; if(!end){ v.textContent=MIN+':00'; tm.classList.remove('over'); return; } var rem=Math.round((end-Date.now())/1000); if(rem<=0){ v.textContent='Time!'; tm.classList.add('over'); return; } tm.classList.remove('over'); var m=Math.floor(rem/60), sc=rem%60; v.textContent=(m<10?'0':'')+m+':'+(sc<10?'0':'')+sc; }
+      tm.addEventListener('click', function(ev){ var b=ev.target.closest('button'); if(!b) return; if(b.dataset.act==='start'){ store(tkey, String(Date.now()+MIN*60*1000)); } else { store(tkey, '0'); } tick(); });
       setInterval(tick, 1000); box._tick = tick;
     }
     var state = {}; try{ state = JSON.parse(store('test-'+t.key)||'{}'); }catch(e){}
+    box._state = state;
     function save(){ store('test-'+t.key, JSON.stringify(state)); var got=0, missed=0; Object.keys(state).forEach(function(k){ if(state[k]==='ok') got++; else if(state[k]==='bad') missed++; }); document.getElementById('pill-'+t.key).textContent = got+' / '+total; document.getElementById('score-'+t.key).textContent = got+' right, '+missed+' missed, '+(total-got-missed)+' not yet checked'; }
     t.questions.forEach(function(q, qi){
       var qd = document.createElement('div'); qd.className='q';
@@ -600,16 +638,18 @@ Empirical Rule 68 / 95 / 99.7     IQR = Q₃ − Q₁, fences Q₁ − 1.5·IQR,
         var inputsHtml = flds.map(function(f,i){ var lab = f.label || (flds.length>1 ? 'value '+(i+1) : ''); return (lab?'<label for="in-'+id+'-'+i+'">'+esc(lab)+' =</label>':'')+'<input class="inp"'+im+' enterkeyhint="go" autocomplete="off" placeholder="your answer" id="in-'+id+'-'+i+'" aria-label="'+esc(lab||'your answer')+'">'; }).join('');
         if(chk.type==='number' || chk.type==='numbers'){ ctl='<div class="chkrow"><div class="fields'+(flds.some(function(f){return f.label;})||flds.length>1?' labeled':'')+'">'+inputsHtml+'</div><div class="btns"><button class="b primary" data-act="check">Check answer</button><button class="b" data-act="show">Show solution</button></div></div>'; }
         else if(chk.type==='choice'){ ctl='<div class="chkrow">'+chk.options.map(function(o){ return '<button class="b choice" data-act="choose" data-val="'+esc(o)+'" aria-pressed="false">'+esc(o)+'</button>'; }).join('')+'<button class="b" data-act="show">Show solution</button></div>'; }
+        else if(chk.type==='ai'){ ctl='<div class="aibox"><textarea class="ta" id="ta-'+id+'" rows="3" placeholder="Type exactly what you would write on the exam…" aria-label="your written answer"></textarea><div class="btns"><button class="b primary" data-act="ai">Check with AI</button><button class="b" data-act="stopai" hidden>Stop</button><button class="b" data-act="show">Show model answer</button></div><div class="aifb" id="aifb-'+id+'"></div></div>'; }
         else { ctl='<div class="btns"><button class="b primary" data-act="show">Show answer</button><button class="b ok" data-act="ok" aria-pressed="'+(state[id]==='ok')+'">Got it</button><button class="b bad" data-act="bad" aria-pressed="'+(state[id]==='bad')+'">Missed it</button></div>'; }
         pd.innerHTML = '<p class="qt"><span class="lab">'+esc(p.label)+'</span>'+esc(p.question)+'</p>' + ctl + '<div class="fb" id="fb-'+id+'"></div>'
           + '<div class="ans" hidden id="ans-'+id+'"><div class="final">Answer: '+esc(p.answer)+'</div><pre>'+esc(p.solution)+'</pre></div>';
         var fb = pd.querySelector('#fb-'+CSS.escape(id));
-        if(chk.type!=='self' && state[id]==='ok'){ fb.className='fb ok'; fb.textContent='✓ Checked earlier: correct'; }
-        if(chk.type!=='self' && state[id]==='bad'){ fb.className='fb bad'; fb.textContent='✗ Checked earlier: missed — try again'; }
+        if(chk.type!=='self' && chk.type!=='ai' && state[id]==='ok'){ fb.className='fb ok'; fb.textContent='✓ Checked earlier: correct'; }
+        if(chk.type==='ai' && state[id]){ var ab=pd.querySelector('#aifb-'+CSS.escape(id)); if(ab){ ab.className='aifb '+(state[id]==='ok'?'ok':'bad'); ab.textContent = state[id]==='ok' ? '✓ Checked earlier: correct' : '✗ Checked earlier: missed — try again'; } }
+        if(chk.type!=='self' && chk.type!=='ai' && state[id]==='bad'){ fb.className='fb bad'; fb.textContent='✗ Checked earlier: missed — try again'; }
         function setResult(ok, correctText){ state[id]= ok?'ok':'bad'; fb.className='fb '+(ok?'ok':'bad'); fb.textContent = ok ? '✓ Correct' : ('✗ Not quite — correct: '+correctText+'. Read the solution, then redo it on paper.'); var a=pd.querySelector('.ans'); if(!ok){ a.hidden=false; pd.querySelector('[data-act=show]').textContent='Hide solution'; } save(); }
         pd.addEventListener('click', function(ev){
           var b = ev.target.closest('button'); if(!b) return; var act=b.dataset.act;
-          if(act==='show'){ var a=pd.querySelector('.ans'); a.hidden=!a.hidden; b.textContent = a.hidden ? (chk.type==='self'?'Show answer':'Show solution') : (chk.type==='self'?'Hide answer':'Hide solution'); }
+          if(act==='show'){ var a=pd.querySelector('.ans'); a.hidden=!a.hidden; b.textContent = a.hidden ? (chk.type==='self'?'Show answer':(chk.type==='ai'?'Show model answer':'Show solution')) : (chk.type==='self'?'Hide answer':(chk.type==='ai'?'Hide model answer':'Hide solution')); }
           else if(act==='check'){
             var fields = chk.type==='number' ? [{value:chk.value, tol:chk.tol}] : chk.fields; var allok=true, any=false;
             fields.forEach(function(f,i){ var inp=pd.querySelector('#in-'+CSS.escape(id+'-'+i)); var v=parseUser(inp.value); if(inp.value.trim()) any=true; var ok = !isNaN(v) && (Math.abs(v-f.value)<=f.tol || (/%\s*$/.test(inp.value) && Math.abs(v*100-f.value)<=f.tol)); inp.className='inp '+(ok?'good':'wrong'); if(!ok) allok=false; });
@@ -617,6 +657,8 @@ Empirical Rule 68 / 95 / 99.7     IQR = Q₃ − Q₁, fences Q₁ − 1.5·IQR,
             setResult(allok, fields.map(function(f){ return (f.label? f.label+' = ' : '') + fmt(f.value); }).join(', '));
           }
           else if(act==='choose'){ pd.querySelectorAll('[data-act=choose]').forEach(function(x){ x.setAttribute('aria-pressed', x===b); }); setResult(b.dataset.val===chk.correct, chk.correct); }
+          else if(act==='ai'){ aiCheck(pd, id, chk, p, q, b); }
+          else if(act==='stopai'){ if(pd._aictl) pd._aictl.abort(); }
           else { state[id] = (state[id]===act) ? '' : act; pd.querySelector('[data-act=ok]').setAttribute('aria-pressed', state[id]==='ok'); pd.querySelector('[data-act=bad]').setAttribute('aria-pressed', state[id]==='bad'); save(); }
         });
         pd.addEventListener('keydown', function(ev){ if(ev.key==='Enter' && ev.target.classList.contains('inp')){ ev.preventDefault(); var cb=pd.querySelector('[data-act=check]'); if(cb) cb.click(); } });
@@ -628,9 +670,10 @@ Empirical Rule 68 / 95 / 99.7     IQR = Q₃ − Q₁, fences Q₁ − 1.5·IQR,
     tools.innerHTML = '<button class="b" data-act="all">Show all solutions</button><button class="b" data-act="reset">Reset this test</button>';
     tools.addEventListener('click', function(ev){ var b=ev.target.closest('button'); if(!b) return;
       if(b.dataset.act==='all'){ var any=false; box.querySelectorAll('.ans').forEach(function(a){ if(a.hidden) any=true; }); box.querySelectorAll('.ans').forEach(function(a){ a.hidden=!any; }); b.textContent = any?'Hide all solutions':'Show all solutions'; }
-      else { state={}; save(); box.querySelectorAll('[aria-pressed]').forEach(function(x){ x.setAttribute('aria-pressed','false'); }); box.querySelectorAll('.inp').forEach(function(x){ x.value=''; x.className='inp'; }); box.querySelectorAll('.fb').forEach(function(x){ x.className='fb'; x.textContent=''; }); box.querySelectorAll('.ans').forEach(function(a){ a.hidden=true; }); }
+      else { state={}; save(); box.querySelectorAll('[aria-pressed]').forEach(function(x){ x.setAttribute('aria-pressed','false'); }); box.querySelectorAll('.inp').forEach(function(x){ x.value=''; x.className='inp'; }); box.querySelectorAll('.ta').forEach(function(x){ x.value=''; }); box.querySelectorAll('.aifb').forEach(function(x){ x.className='aifb'; x.textContent=''; }); box.querySelectorAll('.fb').forEach(function(x){ x.className='fb'; x.textContent=''; }); box.querySelectorAll('.ans').forEach(function(a){ a.hidden=true; }); }
     });
     box.appendChild(tools);
+    box._save = save;
     root.appendChild(box);
     save(); if(box._tick) box._tick();
   }
@@ -639,6 +682,7 @@ Empirical Rule 68 / 95 / 99.7     IQR = Q₃ − Q₁, fences Q₁ − 1.5·IQR,
   var er = document.getElementById('exam-root'); DATA.big.forEach(function(t){ renderTest(t, er, 'big'); });
   var xr = document.getElementById('mirror-root'); (DATA.mirror||[]).forEach(function(t){ renderTest(t, xr, 'big'); });
   var dr = document.getElementById('drill-root'); (DATA.drill||[]).forEach(function(t){ renderTest(t, dr, 'mini'); });
+  var fr = document.getElementById('final-root'); (DATA.final||[]).forEach(function(t){ renderTest(t, fr, 'big'); });
 })();
 </script>
 """
