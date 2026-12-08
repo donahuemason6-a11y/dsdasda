@@ -7,4 +7,4 @@ python3 build_final_sheet.py "$FS1" "$FS2" >/dev/null
 PAGES=$(python3 -c "import re;d=open('/home/user/dsdasda/STA2023_FINAL_CHEAT_SHEET.pdf','rb').read();print(len(re.findall(rb'/Type\s*/Page[^s]',d)))")
 sed -i "s#file:///tmp/claude-0/s/622945319682/scratchpad/final/katex/node_modules/katex/dist#https://cdn.jsdelivr.net/npm/katex@0.16.11/dist#g" /home/user/dsdasda/STA2023_FINAL_CHEAT_SHEET.html
 pdftotext -layout /home/user/dsdasda/STA2023_FINAL_CHEAT_SHEET.pdf final.txt
-echo "pages=$PAGES endA=$(pdftotext -f 1 -l 1 /home/user/dsdasda/STA2023_FINAL_CHEAT_SHEET.pdf - | grep -c 'approaches z as n grows') endB=$(pdftotext -f 2 -l 2 /home/user/dsdasda/STA2023_FINAL_CHEAT_SHEET.pdf - | grep -c 'lowers cholesterol more')"
+echo "pages=$PAGES endA=$(pdftotext -f 1 -l 1 /home/user/dsdasda/STA2023_FINAL_CHEAT_SHEET.pdf - | grep -c 'twins = dependent') endB=$(pdftotext -f 2 -l 2 /home/user/dsdasda/STA2023_FINAL_CHEAT_SHEET.pdf - | grep -c 'diets differ')"
